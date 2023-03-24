@@ -26,6 +26,8 @@ Newton's 2nd Law States (The Sum of the Forces on an Object) = (Object's Mass) *
 
 You may have already seen those diagrams showing the forces on a plane: Weight, Lift, Thrust, and Drag. These are the 4 forces added together to make SF in my mod. 
 
+### Angle of Attack
+
 ## Knowledge Applied
 
 ### Turning
