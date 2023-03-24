@@ -1,0 +1,1 @@
+The custom workbenches for weapons and aircraft should be pretty intuitive. For everything else, I recommend installing the Just Enough Items mod to see the recipes. 
