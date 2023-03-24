@@ -4,6 +4,6 @@ Most other plane mods I've seen use fairly simplistic physics. The plane just ac
 
 ## Turning
 
-## Recovering
+## Stall Recovery
 
 ## Landing
