@@ -1,1 +1,1 @@
-Welcome to the DiamondStarCombat wiki!
+Welcome to the DiamondStarCombat wiki! Hope ya learn a thing or too. 
