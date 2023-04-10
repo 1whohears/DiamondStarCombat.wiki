@@ -1,5 +1,11 @@
 # Usage
 
+To use a weapon you must have a weapon part (ex: Missile Rack) in one your vehicle's inventory slots. Then once you get in your vehicle, the default switch weapon key is G. Right click to shoot. 
+
+Some weapons need special conditions to be satisfied before shooting. Some can't be fired while in the air, others require a radar target to be selected. This is further explained in the Weapon Types section.
+
+## Reload
+
 ## Turrets
 
 # Weapon Types
