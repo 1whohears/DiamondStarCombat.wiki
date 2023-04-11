@@ -8,7 +8,7 @@ A lot of specific stats for each weapon are listed in the Weapons Workbench. Tha
 
 ## Reload
 
-Put the weapon part item and the ammo items in a crafting table to reload a weapon part.
+Put the weapon part item and the ammo items in a crafting table to reload a weapon part. Putting just the weapon part in the crafting menu unloads it. You can also right click a vehicle with an ammo item to reload any weapon part of the same type in the aircraft. 
 
 ## Turrets
 
