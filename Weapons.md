@@ -8,6 +8,8 @@ A lot of specific stats for each weapon are listed in the Weapons Workbench. Tha
 
 ## Reload
 
+Put the weapon part item and the ammo items in a crafting table to reload a weapon part.
+
 ## Turrets
 
 # Weapon Types
