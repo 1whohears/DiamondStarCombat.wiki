@@ -1,4 +1,42 @@
+The following is basic information about piloting these vehicle types. It assumes default controls. Best way to learn this stuff (especially plane turning) is to practice in single player via trial and error. Shouldn't take long to get the hang of it though!
+
 # Planes
+
+### Takeoff
+
+1. Start at the end of a 40-100 block (depending on the plane type and it's weight) runway. 
+2. Press and hold Left-Alt and W until you are at max throttle, then release.
+3. When you have enough speed, press and hold Space to lower flaps and generate lift. 
+4. Immediately after leaving the ground, tap W and pitch up to start gaining altitude. Don't pitch up too much or else you will fall back down.
+5. Flaps down and deployed landing gear **add drag** to your plane. Thus once you're around 10 blocks high, the increased lift from the flaps is unnecessary so release Space. Additionally, press L to retract landing gear.
+
+### Angle of Attack (AOA) and Lift
+
+The lift force of a plane is obtained by: 
+
+`Lift_Force = Lift_Coefficient * Air_Pressure * Wing_Surface_Area * Air_Speed_Over_Wings^2 / 2`
+
+Lift_Force always points in the direction of the top face of the wings. Air_Pressure is inversely proportional to the height or y coordinate of the plane, becoming 0 at y = 1000. Air_Speed_Over_Wings is the component of the plane's overall speed that's pointing in the direction of the wings/nose. Consequentially, even if the plane was moving at a million blocks per second along the x axis, Air_Speed_Over_Wings = 0 if the nose points towards the z axis. 
+
+Planes have an important extra stat called AOA displayed on the bottom right above the control stick. Basically, AOA is the angle between the nose of the plane and the plane's direction of motion. If the nose is pointing 10 degrees up but the plane is moving at an angle of 5 degrees down, then AOA = 15 degrees. If the plane is falling straight down but the nose is pointing straight forward, then AOA = 90 degrees. If the nose is below the direction of motion then AOA is negative.
+
+Lift_Coefficient (LC) is obtained using AOA. If AOA is negative then LC is negative. If AOA = 0 then LC = 0. There is an AOA called the **Stall Angle** which is around 20 degrees. The Stall Angle gives the highest LC, but LC quickly decays back to zero by AOA = 30 degrees. 
+
+Try to keep your AOA between 5 and 15 degrees. If you notice your AOA quickly approaching the Stall Angle, your nose is probably pitched too high and your gaining altitude at too steep of an angle. Trying to fly at the Stall Angle is risky because slightly going above this threshold leads to quickly loosing all of your lift. Press S to pitch down and lower your AOA.
+
+### Turning
+
+I recommend watching this 3 minute video to understand the basics of how planes turn. [Forces Acting On An Airplane In A Turn](https://www.youtube.com/watch?v=Oc7ViQnXkUs)
+
+To turn properly in this mod you must Roll or make a bank angle with your plane by holding Left_Alt and A or D. You must now try to turn in the direction or your roll by repeatedly tapping pitch and yaw (W/S,A/D) to follow the turn radius. Based on the above video, the more you roll the smaller the turn radius and the tighter your turn. 
+
+A nifty trick to make sure your following this imaginary turn radius is to monitor your AOA. Release the pitch and yaw keys if the AOA gets too high. Once the AOA drops back to a normal value press the pitch and yaw keys again to continue the turn. 
+
+You can go back to roll = 0 or level flight once you completed your turn. Hold Roll Left and Right at the same time (Left_Alt+A+D) to automatically and precisely return to roll = 0.
+
+### Recovery
+
+### Landing
 
 # Helicopters
 
