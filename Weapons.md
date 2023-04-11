@@ -4,6 +4,8 @@ To use a weapon you must have a weapon part (ex: Missile Rack) in one your vehic
 
 Some weapons need special conditions to be satisfied before shooting. Some can't be fired while in the air, others require a radar target to be selected. This is further explained in the Weapon Types section.
 
+A lot of specific stats for each weapon are listed in the Weapons Workbench. That's the easiest way to see what king of missile something is. 
+
 ## Reload
 
 ## Turrets
