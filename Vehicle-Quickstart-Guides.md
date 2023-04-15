@@ -40,6 +40,8 @@ You can go back to roll = 0 or level flight once you completed your turn. Hold R
 
 # Helicopters
 
+Takeoff is simple. Just increase your throttle until you get off the ground. If you control the helicopter in mouse mode controls are pretty much the same as a plane. Piloting in free look mode is much easier though. Pitch up and down (W/S) move you forward and backwards and Roll left and right (Left_Alt + A/D) move you left and right. If you press and hold Special (Space) your throttle is automatically set to an equilibrium point to allow hovering. You can release space once your vertical velocity becomes zero.
+
 # Tanks/Cars
 
 # Boats
