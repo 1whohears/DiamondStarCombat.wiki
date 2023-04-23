@@ -5,7 +5,7 @@ The following is basic information about piloting these vehicle types. It assume
 ### Takeoff
 
 1. Start at the end of a 40-100 block (depending on the plane type and it's weight) runway. 
-2. Press and hold Left-Alt and W until you are at max throttle, then release.
+2. Press and hold Left-Shift and W until you are at max throttle, then release.
 3. When you have enough speed, press and hold Space to lower flaps and generate lift. 
 4. Immediately after leaving the ground, tap W and pitch up to start gaining altitude. Don't pitch up too much or else you will fall back down.
 5. Flaps down and deployed landing gear **add drag** to your plane. Thus once you're around 10 blocks high, the increased lift from the flaps is unnecessary so release Space. Additionally, press L to retract landing gear.
@@ -28,7 +28,7 @@ Try to keep your AOA between 5 and 15 degrees. If you notice your AOA quickly ap
 
 I recommend watching this 3 minute video to understand the basics of how planes turn. [Forces Acting On An Airplane In A Turn](https://www.youtube.com/watch?v=Oc7ViQnXkUs)
 
-To turn properly in this mod you must Roll or make a bank angle with your plane by holding Left_Alt and A or D. You must now try to turn in the direction or your roll by repeatedly tapping pitch and yaw (W/S,A/D) to follow the turn radius. Based on the above video, the more you roll the smaller the turn radius and the tighter your turn. 
+To turn properly in this mod you must Roll or make a bank angle with your plane by holding Left_Shift and A or D. You must now try to turn in the direction or your roll by repeatedly tapping pitch and yaw (W/S,A/D) to follow the turn radius. Based on the above video, the more you roll the smaller the turn radius and the tighter your turn. 
 
 A nifty trick to make sure your following this imaginary turn radius is to monitor your AOA. Release the pitch and yaw keys if the AOA gets too high. Once the AOA drops back to a normal value press the pitch and yaw keys again to continue the turn. 
 
@@ -40,7 +40,7 @@ You can go back to roll = 0 or level flight once you completed your turn. Hold R
 
 # Helicopters
 
-Takeoff is simple. Just increase your throttle until you get off the ground. If you control the helicopter in mouse mode controls are pretty much the same as a plane. Piloting in free look mode is much easier though. Pitch up and down (W/S) move you forward and backwards and Roll left and right (Left_Alt + A/D) move you left and right. If you press and hold Special (Space) your throttle is automatically set to an equilibrium point to allow hovering. You can release space once your vertical velocity becomes zero.
+Takeoff is simple. Just increase your throttle until you get off the ground. If you control the helicopter in mouse mode controls are pretty much the same as a plane. Piloting in free look mode is much easier though. Pitch up and down (W/S) move you forward and backwards and Roll left and right (Left_Shift + A/D) move you left and right. If you press and hold Special (Space) your throttle is automatically set to an equilibrium point to allow hovering. You can release space once your vertical velocity becomes zero.
 
 # Tanks/Cars
 
