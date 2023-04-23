@@ -10,7 +10,7 @@
 ### Input Utility
 
 - Toggle Mouse Mode = Left Ctrl
-- Flip Controls = Left Alt
+- Flip Controls = Left Shift
 - Center Mouse = Right Alt
 
 ### Actions
@@ -19,7 +19,9 @@
 - Switch Weapon = G
 - Flare = V
 - Switch Seat = ;
+- Dismount = H
 - Special (Breaks/Hover/Flaps Down) = Space
+- Special 2 (Plane Breaks) = Left Alt
 - Toggle Landing Gear = L
 - Toggle Radar Players Only = O
 
