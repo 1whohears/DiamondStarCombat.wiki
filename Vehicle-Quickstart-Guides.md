@@ -54,6 +54,12 @@ Takeoff is simple. Just increase your throttle until you get off the ground. If 
 
 # Tanks/Cars
 
+For simplicity, the Pitch Up and Throttle keys are automatically swapped. You can drive by just pressing W and turn with A/D by default without worrying about the controls swap stuff. Press Special 1 (Space by default) to use breaks and slow down. You can also go backwards with negative throttle.
+
 # Boats
 
+For simplicity, the Pitch Up and Throttle keys are automatically swapped. You can drive by just pressing W and turn with A/D by default without worrying about the controls swap stuff. Press Special 1 (Space by default) to reduce throttle to zero. You can also go backwards with negative throttle.
+
 # Submarines
+
+For simplicity, the Pitch Up and Throttle keys are automatically swapped. You can drive by just pressing W and turn with A/D by default. Press Special 1 (Space by default) to reduce throttle to zero. You can also go backwards with negative throttle. One difference with boats is you can change your water depth with Pitch up and down (Left Shift + W/S by default). 
