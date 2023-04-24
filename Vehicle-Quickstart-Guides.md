@@ -20,7 +20,7 @@ Lift_Force always points in the direction of the top face of the wings. Air_Pres
 
 Planes have an important extra stat called AOA displayed on the bottom right above the control stick. Basically, AOA is the angle between the nose of the plane and the plane's direction of motion. If the nose is pointing 10 degrees up but the plane is moving at an angle of 5 degrees down, then AOA = 15 degrees. If the plane is falling straight down but the nose is pointing straight forward, then AOA = 90 degrees. If the nose is below the direction of motion then AOA is negative.
 
-Lift_Coefficient (LC) is obtained using AOA. If AOA is negative then LC is negative. If AOA = 0 then LC = 0. There is an AOA called the **Stall Angle** which is around 20 degrees. The Stall Angle gives the highest LC, but LC quickly decays back to zero by AOA = 30 degrees. 
+Lift_Coefficient (LC) is obtained using AOA. If AOA is negative then LC is negative. If AOA = 0 then LC = 0. There is an AOA called the **Stall Angle** which is around 15 degrees. The Stall Angle gives the highest LC, but LC quickly decays back to zero by AOA = 20 degrees. 
 
 Try to keep your AOA between 5 and 15 degrees. If you notice your AOA quickly approaching the Stall Angle, your nose is probably pitched too high and your gaining altitude at too steep of an angle. Trying to fly at the Stall Angle is risky because slightly going above this threshold leads to quickly loosing all of your lift. Press S to pitch down and lower your AOA.
 
@@ -36,7 +36,17 @@ You can go back to roll = 0 or level flight once you completed your turn. Hold R
 
 ### Recovery
 
+If your AOA increases above the stall angle you will loose all your lift and start falling out of the sky. The process of saving yourself from a crash is called recovery. You need to pitch your nose down to bring the AOA back down to a normal value. Then you can slowly pitch back up while maintaining a normal AOA. This will take practice to understand the timings. 
+
+It's best to try to avoid falling straight down in the first place. Always keep an eye on your AOA! If you notice it climbing too quickly, adjust the direction of the plane so the AOA can go back to normal before it's too late.
+
 ### Landing
+
+1. Align you plane with a long flat landing strip. *I'd recommend getting some kind of waypoint mod like Journeymap. Place waypoints at both ends of the landing strip. You will be aligned with the runway if the waypoints cover each other.*
+2. Begin your decent by lowering your throttle and reducing your speed. You don't want to slow down too much as you'll loose all your lift and fall. But you can't go too fast or else you will miss the runway. Find the right middle ground. 
+3. Deploy your landing gear before touching the ground. *You could do this early to increase drag and slow down faster.*
+4. Even with landing gear deployed, if your falling too quickly, your craft could take damage or explode. So be careful!
+5. Once you touchdown, hold the Special 2 key (Left Alt by default) as breaks to slow down.
 
 # Helicopters
 
