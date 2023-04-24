@@ -33,7 +33,7 @@ Pressing and holding this key will swap the mappings of Pitch and Yaw with Throt
 
 Example 1: If you press W while holding this key your throttle will increase, as if your pressing the up arrow. Example 2: If you press Left Arrow while holding this button your vehicle will yaw left while holding this button, as if your pressing A. 
 
-This is extremely useful for planes. Instead of moving your hand between the mouse and arrow keys constantly, simply hold Left Alt with your thumb.
+This is extremely useful for planes. Instead of moving your hand between the mouse and arrow keys constantly, simply hold Left Shift with your pinky to change throttle and roll.
 
 ### Toggle Mouse Mode
 
@@ -54,3 +54,7 @@ If you hold Roll Left and Roll Right your plane will slowly return to zero roll.
 By default a radar will track all entities that it is able to scan for. Press this key to so radars will only scan for players. Press it again to switch back.
 
 It can be annoying to sift through targets if an enemy player is in the middle of a bunch of mobs and empty vehicles. Use this so you can be sure your missile is targeting a player and not a chicken by accident. 
+
+### Flare
+
+Currently you must hold the flare key to release flares.
