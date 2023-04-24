@@ -20,25 +20,25 @@ These are external passenger seat weapons. You can see how much ammo is left in 
 
 # Weapon Types
 
-### Bullets
+## Bullets
 
 Behave as expected. Bullets go in a straight line from source until they hit something. Some explode on contact. Most bullets can be used while in the air and ground. 
 
-### Bombs
+## Bombs
 
 Behave as expected. When dropped, they fall until they touch something and explode. Will start at the velocity of the vehicle they are launched from. Thus, if you try to launch the bomb directly above your intended target you will miss. Can't be used while on the ground. 
 
 *There currently are no bombs. This is their planned behavior.*
 
-### Missiles
+## Missiles
 
 A projectile that has some kind of guidance system to get to a target based on the missile type. Will try to accelerate and turn towards the target position. Every missile has a minimum turn radius (smaller is better), an acceleration value or the speed gained per tick, and a bleed value which is the speed lost per degrees turned per tick. Missiles will start at the velocity of the vehicle they are launched from. Most missiles can't be used on the ground. 
 
-#### Position Guided
+### Position Guided
 
 Will simply try to go towards the position the player looks at. Useful to destroy structures that don't have an entity to lock onto. Best used in free look mode.
 
-#### Radiation Seeking
+### Radiation Seeking
 
 These missiles will look for targets on their own. Most can't be launched from the ground. They scan for entities within their field of view and target the one with the highest radiation value. Again they can only see entities within a field of view cone in front of them. They can't see entities behind them. The victim will receive no warning of an incoming missile. There are currently 2 types: IR (heat seeking), and Anti Radar missiles. 
 
@@ -48,7 +48,7 @@ IR missiles are useful in close range air to air engagements. They are more mane
 
 **Anti Radar Missiles** look for grounded targets with a radar. *They currently don't have much of a use.* They are useful to destroy long range anti air missile sites from a safe distance. Similar to the IR missiles, they will target the vehicle with the highest `radar_strength / distance^2` ratio.
 
-#### Entity Tracking
+### Entity Tracking
 
 These missiles require you to select a target with your radar. Some only target grounded entities, others only target airborne entities. These missiles will try to track your opponent on their own. This allows the player to turn around and loose lock after firing the missile. The missile will continue to track as long as it can see it's target. If the target hides behind blocks the missile will loose lock and move in a straight line until the target moves into view again. Additionally, the air to air missiles have a field of view. Same thing will happen if the target gets behind or outside the missile's field of view.
 
