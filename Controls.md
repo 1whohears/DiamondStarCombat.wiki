@@ -19,11 +19,11 @@
 - Switch Weapon = G
 - Switch Weapon Inverse = Unbound
 - Flare = V
-- Switch Seat = ;
+- Switch Seat = Y
 - Dismount = H
 - Special (Breaks/Hover/Flaps Down) = Space
 - Special 2 (Plane Breaks) = Left Alt
-- Toggle Landing Gear = L
+- Toggle Landing Gear = K
 - Radar Mode Cycle = O
 - Ping Cycle = I
 
