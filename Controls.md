@@ -17,13 +17,15 @@
 
 - Open Plane Inventory = U
 - Switch Weapon = G
+- Switch Weapon Inverse = Unbound
 - Flare = V
 - Switch Seat = ;
 - Dismount = H
 - Special (Breaks/Hover/Flaps Down) = Space
 - Special 2 (Plane Breaks) = Left Alt
 - Toggle Landing Gear = L
-- Toggle Radar Players Only = O
+- Radar Mode Cycle = O
+- Ping Cycle = I
 
 # More Information
 
@@ -49,11 +51,15 @@ Hold this button to change where the center of the mouse joystick is while in Mo
 
 If you hold Roll Left and Roll Right your plane will slowly return to zero roll. This can make it easier to stabilize your aircraft in certain situations. 
 
-### Toggle Radar Players Only
+### Radar Mode Cycle
 
-By default a radar will track all entities that it is able to scan for. Press this key to so radars will only scan for players. Press it again to switch back.
+By default a radar will track all entities that it is able to scan for. Press this key to cycle through different entity types that your radar will exclusively look for. (ALL, PLAYERS, MOBS, VEHICLES, OFF)
 
 It can be annoying to sift through targets if an enemy player is in the middle of a bunch of mobs and empty vehicles. Use this so you can be sure your missile is targeting a player and not a chicken by accident. 
+
+### Ping Cycle
+
+Automatically select and cycle through all the radar pings instead of manually pointing your cursor at one to select it.
 
 ### Flare
 
