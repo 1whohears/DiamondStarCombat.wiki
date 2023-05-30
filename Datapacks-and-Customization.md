@@ -36,7 +36,7 @@ Settings in the JSON files will be explained via this format: **setting_name:** 
 
 ## Aircraft
 
-Aircraft/Vehicle presets are applied to brand new vehicles. You can tell a vehicle item is new if it doesn't have the enchanted effect. New vehicles will copy the preset data associated with it's preset name. A vehicle will normally only do this once in its lifetime. Even if the world reloads. 
+Aircraft/Vehicle presets are applied to brand new vehicles. You can tell a vehicle item is new if it doesn't have the enchanted effect. New vehicles will copy the preset data associated with it's preset name. A vehicle will normally only do this once in its lifetime. Even if the world reloads. This means that even if a preset gets changed, all vehicles that spawned with the old version of the preset will **NOT** change.
 
 **aircraft_type**: **
 
