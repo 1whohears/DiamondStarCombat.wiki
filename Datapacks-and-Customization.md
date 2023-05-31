@@ -1,4 +1,4 @@
-*This page isn't finished yet.*
+*This page isn't finished yet.* If anything is unclear please let me know in the discord so I can update this page!
 
 # Modify Presets with Datapacks
 
