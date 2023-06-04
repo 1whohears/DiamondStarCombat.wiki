@@ -224,6 +224,8 @@ Aircraft/Vehicle presets are applied to brand new vehicles. You can tell a vehic
 
 ## Weapons
 
+Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, modifying a weapon preset will update all instances of that weapon. Weapon ammo items and weapon rack items just have a weapon id saved in their NBT. Not every weapon preset will have the same kinds of stats listed in their json files. There are several different kinds of weapons, each needs their own different kinds of stats that will be explained below.
+
 ## Radar
 
 # Modify NBT With Commands
