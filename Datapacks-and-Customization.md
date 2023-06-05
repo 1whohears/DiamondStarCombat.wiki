@@ -224,7 +224,47 @@ Aircraft/Vehicle presets are applied to brand new vehicles. You can tell a vehic
 
 ## Weapons
 
-Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, modifying a weapon preset will update all instances of that weapon. Weapon ammo items and weapon rack items just have a weapon id saved in their NBT. Not every weapon preset will have the same kinds of stats listed in their json files. There are several different kinds of weapons, each needs their own different kinds of stats that will be explained below.
+Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, modifying a weapon preset will update all instances of that weapon. Weapon ammo items and weapon rack items just have a weapon id saved in their NBT. Not every weapon preset will have the same kinds of stats listed in their JSON files. There are several different kinds of weapons, each needs their own different kinds of stats that will be explained below.
+
+**type:** *Integer. The type of weapon.*  
+0 = Bullet  
+1 = Bomb  
+2 = Position Missile  
+3 = Entity Track Missile  
+4 = IR Missile  
+5 = Anti Radar Missile  
+6 = Torpedo
+
+**ingredients:** *Json Array. A list of items and their amounts needed to craft this preset in the Aircraft Workbench.*
+<details> 
+
+<summary>Example:</summary>
+
+```
+"ingredients": [
+    {
+      "item": "minecraft:copper_ingot",
+      "num": 8
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "num": 2
+    }
+]
+```
+</details> 
+
+**craftNum:** *Integer. The number of ammo items received per craft at ammo workbench.*
+
+**entityTypeKey:** *String. Entity Id. *
+
+**itemKey:** *String. Item Id. *
+
+**compatibleWeaponPart:** *String. Item Id. *
+
+**rackTypeKey:** *String. Entity Id. *
+
+**shootSoundKey:** *String. Sound Id. *
 
 ## Radar
 
