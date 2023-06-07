@@ -293,3 +293,23 @@ All radars will use the stats defined in their JSON files. There isn't anything 
 **throWaterRange:** *Decimal. Number of water sources the radar can "see through"*
 
 # Modify NBT With Commands
+
+Aircraft, weapon, and radar items use NBT data to determine what preset they are associated with. You can customize this with commands! Here are some examples because explanations are for nerds. 
+
+### Aircraft:
+
+`/give @s dscombat:alexis_plane{preset:alexis_plane_unarmed}`
+
+`/give @s dscombat:alexis_plane{preset:custom_alexis_plane}`
+
+`/give @s dscombat:noah_chopper{preset:noah_chopper_empty}`
+
+### Weapons/Ammo:
+
+`/give @s dscombat:bullet{weapon:20mm}`
+
+`/give @s dscombat:track_air_missile{weapon:custom_missile}`
+
+### Radar:
+
+*Unfortunately, there currently isn't an easy way to do this. Just get a radar item in your hand and do `/data get entity @s SelectedItem` your smart enough to figure it out.*
