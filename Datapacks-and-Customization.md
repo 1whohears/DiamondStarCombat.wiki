@@ -282,4 +282,14 @@ Examples: "dscombat:bullet_shoot_1" "dscombat:bomb_shoot_1" "dscombat:rocket_lau
 
 ## Radar
 
+All radars will use the stats defined in their JSON files. There isn't anything stupid complicated going on here.
+
+**fov:** *Degrees. The radar's Field Of View. -1 is effectively equivalent to a 180 degree FOV (radar can see all around it).*
+
+**sensitivity:** *Decimal. The minimum cross sectional area of an entity at the radar's max range to be detected.*
+
+**throGroundRange:** *Decimal. Number of blocks the radar can "see through"*
+
+**throWaterRange:** *Decimal. Number of water sources the radar can "see through"*
+
 # Modify NBT With Commands
