@@ -224,7 +224,7 @@ Aircraft/Vehicle presets are applied to brand new vehicles. You can tell a vehic
 
 ## Weapons
 
-Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, modifying a weapon preset will update all instances of that weapon. Weapon ammo items and weapon rack items just have a weapon id saved in their NBT. Not every weapon preset will have the same kinds of stats listed in their JSON files. There are several different kinds of weapons, each needs their own different kinds of stats that will be explained below.
+Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, modifying a weapon preset will update all instances of that weapon. Weapon ammo items and weapon rack items just have a weapon id saved in their NBT. Not every weapon preset will have the same kinds of stats listed in their JSON files. There are several different kinds of weapons, each needs their own different kinds of stats that will be explained below. If you want to make a new weapon, I recommend copying and editing a weapon of the same type from this mod. 
 
 **type:** *Integer. The type of weapon.*  
 0 = Bullet  
@@ -256,15 +256,29 @@ Weapon presets are applied to all new entity weapons. Unlike Aircraft presets, m
 
 **craftNum:** *Integer. The number of ammo items received per craft at ammo workbench.*
 
-**entityTypeKey:** *String. Entity Id. *
+**entityTypeKey:** *String. Entity Id. The entity that this weapon spawns when you shoot it. __Only use entities that are the same weapon type!__*  
+Examples: "dscombat:bullet" "dscombat:bomb" "dscombat:track_missile_1"
 
-**itemKey:** *String. Item Id. *
+**itemKey:** *String. Item Id. The ammo item from the weapons workbench. Must be an ammo item. The weapon type doesn't matter.*  
+Examples: "dscombat:20mm" "dscombat:bomb" "dscombat:aim120b"
 
-**compatibleWeaponPart:** *String. Item Id. *
+**compatibleWeaponPart:** *String. Item Id. The weapon rack/dispenser item part that this weapon shoots out of.*  
+Examples: "dscombat:xm12" "dscombat:bomb_rack" "dscombat:light_missile_rack" "dscombat:heavy_missile_rack"
 
-**rackTypeKey:** *String. Entity Id. *
+**rackTypeKey:** *String. Entity Id. The entity used to visually show the weapon in a vehicle.*  
+Examples: "dscombat:xm12" "dscombat:bomb_rack" "dscombat:light_missile_rack" "dscombat:heavy_missile_rack"
 
-**shootSoundKey:** *String. Sound Id. *
+**shootSoundKey:** *String. Sound Id. The sound that plays when a weapon shoots.*  
+Examples: "dscombat:bullet_shoot_1" "dscombat:bomb_shoot_1" "dscombat:rocket_launch_1"
+
+**fov:** *Degrees. __All Missiles.__ The missile's Field Of View. -1 is effectively equivalent to a 180 degree FOV (missile can see all around it).*
+
+**targetType:** *Integer. __Entity Track Missiles.__ The type of entities the missile can track.*  
+0 = Aerial Entities  
+1 = Grounded Entities  
+2 = Swimming Entities
+
+**flareResistance:** *Decimal greater than 0. __IR Missiles.__ The missile's bias towards flares. Values greater than 1 makes the missile more likely to go after a flare. Values less than 1 makes the missile less likely to go after a flare. 0 makes the missile immune to flares.*
 
 ## Radar
 
