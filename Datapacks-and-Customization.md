@@ -31,7 +31,7 @@ ExamplePackRoot
 
 Whether you are modifying or creating a custom preset I recommend copying and pasting an example preset from the mod into your Datapack and modify that data. This is too ensure all the needed data is in the preset. The preset may not work if values are missing. 
 
-The following will be specific details on how each preset type works. I may not explain every setting inside a preset as many of them are self explanatory. Please check a default preset of the same type to make sure you have everything. 
+**The following will be specific details on how each preset type works. I may not explain every setting inside a preset as many of them are self explanatory. Please check a default preset of the same type to make sure you have everything.**
 
 Settings in the JSON files will be explained via this format: **setting_name:** *Description*
 
