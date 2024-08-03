@@ -13,14 +13,14 @@ Vehicles, weapons, and radars use Minecraft's data system to load their stats. *
 ExamplePackRoot
 /data
   /dscombat
-    /aircraft
+    /vehicle
       +alexis_plane.json (modify default preset)
     /radars
       +ar1k.json (modify default preset)
     /weapons
       +20mm.json  (modify default preset)
   /examplepackid
-    /aircraft
+    /vehicle
       +alexis_plane_custom.json
     /radars
       +custom_radar.json
