@@ -65,7 +65,7 @@ Can determine if the preset is a plane or a boat for example. Scroll down to see
 
 `copyId` | STRING | **OPTIONAL** | *Inherit all the stats from the preset with this id. Scroll down for more info.*
 
-## Preset Inheritance 
+### Preset Inheritance 
 
 The `copyId` parameter allows a preset inherit all the stats from the preset with that id. This lets you make multiple presets with similar stats without copying and pasting the same file multiple times. One can also "override" parent stats in the child preset. Additionally, one can make the inheritance tree as long as they want. 
 <details>
