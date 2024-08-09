@@ -126,7 +126,7 @@ For vehicles the `presetType` determines the entity type that is used to summon 
 
 Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root preset which is called `empty`. The health, armor, movement stats, available part slots, hitboxes, recipe ingredients, ext are all defined in the empty preset. But the empty preset has no engine, no fuel tanks, no weapons, ext. Then there is an `unarmed` preset which puts the `empty` preset id in `copyId` and adds engines and fuel tanks but no weapons. See `slots` for how this is done. This is typically the preset that gets crafted in the vehicle crafting workbench. Then there is the "default" preset which uses the `unarmed` preset id as its `copyId` and adds weapons. The unarmed and default presets all share the same stats, hitboxes, and sounds. But they have different weapon load outs. 
 
-### Full Parameter List 
+### Full Parameter List (WIP)
 
 `is_craftable` | BOOLEAN | **FALSE** | **
 
