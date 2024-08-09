@@ -186,9 +186,9 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `car` | JSON_OBJECT | **REQUIRED FOR CARS** | **
   - `isTank` | BOOLEAN | **FALSE** | **
 
-`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
-
 `slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
+
+`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
 
 `ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
 
