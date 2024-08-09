@@ -188,6 +188,8 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 `hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
 
+`slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
+
 `ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
 
 `textures` | JSON_OBJECT | **OPTIONAL** | **
