@@ -128,9 +128,9 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 ### Full Parameter List (WIP)
 
-`is_craftable` | BOOLEAN | **FALSE** | **
+`is_craftable` | BOOLEAN | **FALSE** | *If true, this preset will appear in the Vehicle Workbench. See `ingredients`. This parameter ignores preset inheritance.*
 
-`item` | ITEM_ID | **REQUIRED** | **
+`item` | STRING | **REQUIRED** | **
 
 `landing_gear` | BOOLEAN | **FALSE** | **
 
@@ -187,10 +187,35 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
   - `isTank` | BOOLEAN | **FALSE** | **
 
 `slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
+- `name` | STRING | **REQUIRED** | **
+- `slot_type` | STRING | **REQUIRED** | **
+- `slot_posx` | NUMBER | **0** | **
+- `slot_posy` | NUMBER | **0** | **
+- `slot_posz` | NUMBER | **0** | **
+- `zRot` | NUMBER | **0** | **
+- `locked` | BOOLEAN | **FALSE** | **
+- `onlyCompatPart` | STRING | **OPTIONAL** | **
+- `linkedHitbox` | STRING | **OPTIONAL** | **
+- `data` | JSON_OBJECT | **OPTIONAL** | **
+  - `itemid` | STRING | **REQUIRED?** | **
+  - `part` | STRING | **REQUIRED?** | **
+  - `filled` | BOOLEAN | **FALSE** | **
+  - `param` | STRING | **OPTIONAL** | **
 
 `hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
+- `name` | STRING | **REQUIRED** | **
+- `size` | VEC3 | **REQUIRED** | **
+- `rel_pos` | VEC3 | **REQUIRED** | **
+- `max_health` | NUMBER | **REQUIRED** | **
+- `max_armor` | NUMBER | **0** | **
+- `remove_on_destroy` | BOOLEAN | **FALSE** | **
+- `damage_parts` | BOOLEAN | **FALSE** | **
+- `damage_root` | BOOLEAN | **FALSE** | **
 
 `ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
+- `num` | INTEGER | **REQUIRED** | **
+- `item` | STRING | **REQUIRED?** | **
+- `tag` | STRING | **REQUIRED?** | **
 
 `textures` | JSON_OBJECT | **OPTIONAL** | **
 - `baseTextureVariants` | INTEGER | **1** | **
@@ -199,7 +224,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 `paintjob_color` | INTEGER | **0** | **
 
 `after_burner_smoke` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
-- `pos` | VEC3 | **x=0,y=0,z=0** | **
+- `pos` | VEC3 | **REQUIRED** | **
 
 `sounds` | JSON_OBJECT | **REQUIRED** | **
 - `passengerSoundPack` | STRING | **no_voice** | **
