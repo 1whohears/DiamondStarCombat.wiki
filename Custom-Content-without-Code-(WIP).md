@@ -170,8 +170,8 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `entity_size_y` | NUMBER | **4** | *The vertical size of the root hitbox. Must be greater than zero!*
 - `groundXTilt` | NUMBER | **0** | *The angle in degrees that the vehicle should tilt up when on the ground. Used in WW2 style planes where the nose points up while on the ground.*
 - `hitboxes_control_pitch` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's pitch.*
-- `hitboxes_control_yaw` | STRING_ARRAY | **OPTIONAL**| *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's yaw.*
-- `hitboxes_control_roll` | STRING_ARRAY | **OPTIONAL**| *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's roll.*
+- `hitboxes_control_yaw` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's yaw.*
+- `hitboxes_control_roll` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's roll.*
 - `plane` | JSON_OBJECT | **REQUIRED FOR PLANES** | *Stats that only planes used are stored here.*
   - `flapsAOABias` | NUMBER | **8** | *If the plane's flaps are down, the plane's AOA is increased by this value in degrees. Some planes need an AOA greater than zero to take off, so they need their flaps to be down.*
   - `canAimDown` | BOOLEAN | **FALSE** | *If true, a plane can press the Special 2 key to point the nose gun down about 25 degrees.*
