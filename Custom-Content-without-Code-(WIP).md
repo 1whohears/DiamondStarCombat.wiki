@@ -130,60 +130,60 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 `is_craftable` | BOOLEAN | **FALSE** | *If true, this preset will appear in the Vehicle Workbench. See `ingredients`. This parameter ignores preset inheritance.*
 
-`item` | STRING | **REQUIRED** | **
+`item` | RESOURCE_LOCATION | **REQUIRED** | *The item this vehicle can be turned into. Must be a vehicle item! Either use a vehicle item that is already in diamond star combat, or create a mod that adds a custom item.*
 
-`landing_gear` | BOOLEAN | **FALSE** | **
+`landing_gear` | BOOLEAN | **FALSE** | *If this vehicle uses landing gear like a plane or a helicopter, set this to true. That way when you spawn a new vehicle on the ground, its landing gear are already activated.*
 
-`health` | NUMBER | **0** | **
+`health` | NUMBER | **0** | *The initial health a vehicle spawns with. Should be equal to `max_health`. Yes you need to define `health` and `max_health` separately. Must be positive!*
 
-`armor` | NUMBER | **0** | **
+`armor` | NUMBER | **0** | *The initial armor a vehicle spawns with. Should be equal to `base_armor`. Yes you need to define `armor` and `base_armor` separately. Must be positive!*
 
 `stats` | JSON_OBJECT | **REQUIRED** | *Where a lot of general stats used by all vehicles are stored.*
-- `assetId` | STRING | `presetId` | **
-- `max_health` | NUMBER | **10** | **
-- `max_speed` | NUMBER | **0.1** | **
-- `mass` | NUMBER | **1000** | **
-- `stealth` | NUMBER | **1** | **
-- `cross_sec_area` | NUMBER | **10** | **
-- `idleheat` | NUMBER | **10** | **
-- `base_armor` | NUMBER | **0** | **
-- `armor_damage_threshold` | NUMBER | **0** | **
-- `armor_damage_absorbtion` | NUMBER | **0** | **
-- `throttleup` | NUMBER | **0.01** | **
-- `throttledown` | NUMBER | **0.01** | **
-- `negativeThrottle` | NUMBER | **0** | **
-- `turn_radius` | NUMBER | **100** | **
-- `maxroll` | NUMBER | **0** | **
-- `maxpitch` | NUMBER | **0** | **
-- `maxyaw` | NUMBER | **0** | **
-- `torqueroll` | NUMBER | **0** | **
-- `torquepitch` | NUMBER | **0** | **
-- `torqueyaw` | NUMBER | **0** | **
-- `inertiaroll` | NUMBER | **4** | **
-- `inertiapitch` | NUMBER | **4** | **
-- `inertiayaw` | NUMBER | **4** | **
-- `crashExplosionRadius` | NUMBER | **0** | **
-- `cameraDistance` | NUMBER | **4** | **
-- `rootHitboxNoCollide` | BOOLEAN| **FALSE** | **
-- `mastType` | ENUM | **NONE** | **
-- `entity_size_xz` | NUMBER | **4** | **
-- `entity_size_y` | NUMBER | **4** | **
-- `groundXTilt` | NUMBER | **0** | **
-- `hitboxes_control_pitch` | STRING_ARRAY | **OPTIONAL** | **
-- `hitboxes_control_yaw` | STRING_ARRAY | **OPTIONAL**| **
-- `hitboxes_control_roll` | STRING_ARRAY | **OPTIONAL**| **
-- `plane` | JSON_OBJECT | **REQUIRED FOR PLANES** | **
-  - `flapsAOABias` | NUMBER | **8** | **
-  - `canAimDown` | BOOLEAN | **FALSE** | **
+- `assetId` | STRING | **`presetId`** | *The id that the client side uses to get the vehicle's assets. Should be the same name as the Vehicle Client json file, and the texture folder. If a vehicle client json file does not exist, then the vehicle model file's name should be `assetId`.*
+- `max_health` | NUMBER | **10** | *The maximum health this vehicle can have. Must be positive!*
+- `max_speed` | NUMBER | **0.1** | *The maximum horizontal speed. Must be positive!*
+- `mass` | NUMBER | **1000** | *Determined the vehicle's weight. Must be positive!*
+- `stealth` | NUMBER | **1** | *A stealth value of 0 means the vehicle is invisible to radars. 1 means no stealth. Values greater than 1 make it easier for radars to see this vehicle. Values less than 1 make it harder for radars to see. Must be positive!*
+- `cross_sec_area` | NUMBER | **10** | *Larger values mean more air resistance and make it easier for a radar to detect. Must be positive!*
+- `idleheat` | NUMBER | **10** | *Heat determines how likely a heat seeking missile will target this vehicle. The larger the value, the more likely to be targeted. `idleheat` is the passive heat emission from the vehicle. Note the vehicle will get hotter when the engines are running. Must be positive!*
+- `base_armor` | NUMBER | **0** | *The maximum armor this vehicle can have. Must be positive!* 
+- `armor_damage_threshold` | NUMBER | **0** | *The minimum damage that must be inflicted on a vehicle with armor, before it starts taking damage. Must be positive!*
+- `armor_damage_absorbtion` | NUMBER | **0** | *Must be a value between 0 and 1! The percentage of damage reduced from attacks when the vehicle has armor.*
+- `throttleup` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle increases per tick when the player inputs Throttle Increase. Must be positive!*
+- `throttledown` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle decreases per tick when the player inputs Throttle Decrease. Must be positive!*
+- `negativeThrottle` | BOOLEAN | **FALSE** | *If true, throttle can be between -1 and 1 allowing for backwards thrust. Used in cars, boats, and submarines. Should be kept as false in planes and helicopters.*
+- `turn_radius` | NUMBER | **100** | *The minimum turn radius when the vehicle drives on the ground. Must be positive!*
+- `maxroll` | NUMBER | **0** | *The maximum change in roll that the vehicle can perform when the player inputs roll left or right in degrees per tick. Must be positive!*
+- `maxpitch` | NUMBER | **0** | *The maximum change in pitch that the vehicle can perform when the player inputs pitch up or down in degrees per tick. Must be positive!*
+- `maxyaw` | NUMBER | **0** | *The maximum change in yaw that the vehicle can perform when the player inputs yaw left or right in degrees per tick. Must be positive!*
+- `torqueroll` | NUMBER | **0** | *Controls how quickly the vehicle can accelerate into its maximum roll rate. Used by aircraft and watercraft. Must be positive!*
+- `torquepitch` | NUMBER | **0** | *Controls how quickly the vehicle can accelerate into its maximum pitch rate. Used by aircraft and watercraft. Must be positive!*
+- `torqueyaw` | NUMBER | **0** | *Controls how quickly the vehicle can accelerate into its maximum yaw rate. Used by aircraft and watercraft. Must be positive!*
+- `inertiaroll` | NUMBER | **4** | *Controls how much "resistance" there is to turning on the roll axis. Must be greater than zero!*
+- `inertiapitch` | NUMBER | **4** | *Controls how much "resistance" there is to turning on the pitch axis. Must be greater than zero!*
+- `inertiayaw` | NUMBER | **4** | *Controls how much "resistance" there is to turning on the yaw axis. Must be greater than zero!*
+- `crashExplosionRadius` | NUMBER | **0** | *The radius of an explosion if the vehicle crashes into an obstacle. If no explosion is wanted then keep it at zero.*
+- `cameraDistance` | NUMBER | **4** | *The distance the pilot's third person camera is from the player head. The vanilla/default distance is 4. Must be greater than zero!*
+- `mastType` | ENUM | **NONE** | *The kind of mast that external radars will sit on. Mostly used for boats. Options: `NONE`, `THIN`, `NORMAL`, `LARGE`*
+- `rootHitboxNoCollide` | BOOLEAN | **FALSE** | *If true, entities no longer collide with the main hitbox of the vehicle and players cant damage or interact with it either. Entities will only collide with the rotable hitboxes within `hitboxes` instead. Players can interact/right click the first hitbox in the `hitboxes` list. The root hitbox will still handle block collisions regardless. When you enable hitboxes (F3+B) the root hitbox is the white box, and the rotable `hitboxes` are the orange boxes.*
+- `entity_size_xz` | NUMBER | **4** | *The horizontal size of the root hitbox. Must be greater than zero!*
+- `entity_size_y` | NUMBER | **4** | *The vertical size of the root hitbox. Must be greater than zero!*
+- `groundXTilt` | NUMBER | **0** | *The angle in degrees that the vehicle should tilt up when on the ground. Used in WW2 style planes where the nose points up while on the ground.*
+- `hitboxes_control_pitch` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's pitch.*
+- `hitboxes_control_yaw` | STRING_ARRAY | **OPTIONAL**| *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's yaw.*
+- `hitboxes_control_roll` | STRING_ARRAY | **OPTIONAL**| *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's roll.*
+- `plane` | JSON_OBJECT | **REQUIRED FOR PLANES** | *Stats that only planes used are stored here.*
+  - `flapsAOABias` | NUMBER | **8** | *If the plane's flaps are down, the plane's AOA is increased by this value in degrees. Some planes need an AOA greater than zero to take off, so they need their flaps to be down.*
+  - `canAimDown` | BOOLEAN | **FALSE** | *If true, a plane can press the Special 2 key to point the nose gun down about 25 degrees.*
   - `wing_area` | NUMBER | **10** | **
   - `fuselage_lift_area` | NUMBER | **0** | **
   - `wing_lift_k_graph` | STRING | **fuselage** | **
   - `fuselage_lift_k_graph` | STRING | **fuselage** | **
   - `wing_lift_hitbox_names` | STRING_ARRAY | **OPTIONAL** | **
-- `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | **
+- `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | *Stats that only heliopters use are stored here.*
   - `heliLiftFactor` | NUMBER | **1** | **
   - `alwaysLandingGear` | BOOLEAN | **FALSE** | **
-- `car` | JSON_OBJECT | **REQUIRED FOR CARS** | **
+- `car` | JSON_OBJECT | **REQUIRED FOR CARS** | *Stats that only cars use are stored here.*
   - `isTank` | BOOLEAN | **FALSE** | **
 
 `slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
@@ -197,7 +197,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `onlyCompatPart` | STRING | **OPTIONAL** | **
 - `linkedHitbox` | STRING | **OPTIONAL** | **
 - `data` | JSON_OBJECT | **OPTIONAL** | **
-  - `itemid` | STRING | **REQUIRED?** | **
+  - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | **
   - `part` | STRING | **REQUIRED?** | **
   - `filled` | BOOLEAN | **FALSE** | **
   - `param` | STRING | **OPTIONAL** | **
@@ -214,8 +214,8 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 `ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
 - `num` | INTEGER | **REQUIRED** | **
-- `item` | STRING | **REQUIRED?** | **
-- `tag` | STRING | **REQUIRED?** | **
+- `item` | RESOURCE_LOCATION | **REQUIRED?** | **
+- `tag` | RESOURCE_LOCATION | **REQUIRED?** | **
 
 `textures` | JSON_OBJECT | **OPTIONAL** | **
 - `baseTextureVariants` | INTEGER | **1** | **
