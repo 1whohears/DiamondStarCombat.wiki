@@ -175,16 +175,16 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `plane` | JSON_OBJECT | **REQUIRED FOR PLANES** | *Stats that only planes used are stored here.*
   - `flapsAOABias` | NUMBER | **8** | *If the plane's flaps are down, the plane's AOA is increased by this value in degrees. Some planes need an AOA greater than zero to take off, so they need their flaps to be down.*
   - `canAimDown` | BOOLEAN | **FALSE** | *If true, a plane can press the Special 2 key to point the nose gun down about 25 degrees.*
-  - `wing_area` | NUMBER | **10** | **
-  - `fuselage_lift_area` | NUMBER | **0** | **
-  - `wing_lift_k_graph` | STRING | **fuselage** | **
-  - `fuselage_lift_k_graph` | STRING | **fuselage** | **
-  - `wing_lift_hitbox_names` | STRING_ARRAY | **OPTIONAL** | **
-- `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | *Stats that only heliopters use are stored here.*
-  - `heliLiftFactor` | NUMBER | **1** | **
-  - `alwaysLandingGear` | BOOLEAN | **FALSE** | **
+  - `wing_area` | NUMBER | **10** | *Surface area of the plane's wings. A higher value means more lift generated from the wings. Must be positive!*
+  - `fuselage_lift_area` | NUMBER | **0** | *Surface area of the plane's fuselage. A higher value means more lift generated from the fuselage. Must be positive!*
+  - `wing_lift_k_graph` | STRING | **fuselage** | *A stat graph id. Must be a stat graph with a `presetType` of `aoaliftk`. [Stat Graphs that come with the mod.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/data/dscombat/stat_graph) Determines the lift coefficient for the wings based on AOA.*
+  - `fuselage_lift_k_graph` | STRING | **fuselage** | *A stat graph id. Must be a stat graph with a `presetType` of `aoaliftk`. [Stat Graphs that come with the mod.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/data/dscombat/stat_graph) Determines the lift coefficient for the fuselage based on AOA.*
+  - `wing_lift_hitbox_names` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. The percentage of hitboxes in this list that are still alive, is the percentage of `wing_area` used to generate lift.*
+- `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | *Stats that only helicopters use are stored here.*
+  - `heliLiftFactor` | NUMBER | **1** | *Make this value bigger if you want the helicopter to support more weight. Must be positive!*
+  - `alwaysLandingGear` | BOOLEAN | **FALSE** | *If true, the helicopter's landing gear is always active.*
 - `car` | JSON_OBJECT | **REQUIRED FOR CARS** | *Stats that only cars use are stored here.*
-  - `isTank` | BOOLEAN | **FALSE** | **
+  - `isTank` | BOOLEAN | **FALSE** | *If true, the vehicle will use tank drive physics instead of car drive physics.*
 
 `slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
 - `name` | STRING | **REQUIRED** | **
