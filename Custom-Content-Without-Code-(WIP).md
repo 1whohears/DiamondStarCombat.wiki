@@ -236,7 +236,7 @@ It is important that your vehicle has a unique `assetId` set in the Data Preset 
 
 ### Vehicle Client Preset
 
-#### `vehicle_client_preset_file` = //assets/dscombat/vehicle_client/[`assetId`].json
+**`vehicle_client_preset_file` = //assets/dscombat/vehicle_client/[`assetId`].json**
 
 Vehicle Client Presets have the same format as Json Presets, but they are an asset. Thus they can be modified with resource packs and the server doesn't force synch this data. [Here are some examples.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/assets/dscombat/vehicle_client) Again, note that the file name has to be the same as `assetId`. The following are all the preset parameters for Vehicle Client Presets. The only `presetType` for Vehicle Client Presets is `standard`.
 
@@ -288,16 +288,16 @@ The following is a description of each Custom Animation Type, and what parameter
 
 The `obj_model_file` and `mlt_file` are required to add custom models to a resource pack. There are special conventions that you must follow for each file to work. `global_model_transforms_file` is used for scaling and changing the model's pivot point. All three of these files must have the same name: `model_id`!
 
-#### `obj_model_file` = //assets/dscombat/models/entity/[`model_id`].obj
+**`obj_model_file` = //assets/dscombat/models/entity/[`model_id`].obj**
 
 - All bones/groups/objects within the model must have unique names!
 - The model must be facing towards POSITIVE Z! In minecraft and blockbench this is south, or towards the blue arrow!
 
-#### `mlt_file` = //assets/dscombat/models/entity/[`model_id`].mlt
+**`mlt_file` = //assets/dscombat/models/entity/[`model_id`].mlt**
 
 - The `map_Kd` line must follow the resource location format to define the texture location. For example: `map_Kd dscombat:entity/vehicle/alexis_plane/base0`
 
-#### `global_model_transforms_file` = //assets/dscombat/models/entity/[`model_id`].json
+**`global_model_transforms_file` = //assets/dscombat/models/entity/[`model_id`].json**
 
 - `scale` | NUMBER | **1** | *Scales the entire model in game.*
 - `scalex` | NUMBER | **1** | *Scales the entire model in game on the X axis only.*
@@ -314,13 +314,13 @@ The `obj_model_file` and `mlt_file` are required to add custom models to a resou
 
 [Example textures from the Alexis Plane.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/assets/dscombat/textures/entity/vehicle/alexis_plane)
 
-#### `base_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/base[`index`].png
+**`base_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/base[`index`].png**
 
 - There should be `baseTextureVariants` many base texture files.
 - There must be at least 1!
 - `index` counts from 0 to `baseTextureVariants`-1
 
-#### `layer_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/layer[`index`].png
+**`layer_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/layer[`index`].png**
 
 - There should be `textureLayers` many layer texture files.
 - `index` counts from 0 to `textureLayers`-1
@@ -332,7 +332,7 @@ The `obj_model_file` and `mlt_file` are required to add custom models to a resou
 
 [Observe this example Screen Map.](https://github.com/1whohears/DiamondStarCombat/blob/1.19.2-dev/src/main/resources/assets/dscombat/textures/entity/vehicle/alexis_plane/screens.png)
 
-#### `screen_texture_map_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/screens.png
+**`screen_texture_map_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/screens.png**
 
 - Must have the same resolution of `base_texture_file`.
 - Maps UV coordinates on the texture to 3d model coordinates. Thus the screens can fit perfectly onto a vehicle's dash.
