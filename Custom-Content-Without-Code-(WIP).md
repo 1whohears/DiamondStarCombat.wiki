@@ -272,7 +272,7 @@ The following is a description of each Custom Animation Type, and what parameter
 
 `wheel_rotation` | `pivot`, `rot_axis`, `rot_rate` | *Rotates the model part based on ground speed. `rot_rate` is the rotation speed in degrees per second when the vehicle is traveling at 1 block per tick. Used for wheels in cars, and tanks.*
 
-`input_bound_rotation` | `pivot`, `rot_axis`, `input_axis`, `bound` | *Rotates the model part between -`bound` degrees and +`bound` degrees, based on the magnitude of the `input_axis`. Used in flaps for planes, steering wheels for care, and joysticks.*
+`input_bound_rotation` | `pivot`, `rot_axis`, `input_axis`, `bound` | *Rotates the model part between -`bound` degrees and +`bound` degrees, based on the magnitude of the `input_axis`. Used in flaps for planes, steering wheels for cars, and joysticks.*
 
 `plane_flap_rotation` | `pivot`, `rot_axis`, `input_axis`, `bound` | *Same as `input_bound_rotation`, but if a plane inputs flaps down the flaps point down and ignore the input.*
 
