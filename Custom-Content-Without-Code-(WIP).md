@@ -232,6 +232,8 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 ## Assets
 
+WIP
+
 # Weapons
 
 WIP
