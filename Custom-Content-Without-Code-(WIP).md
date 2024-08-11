@@ -232,7 +232,93 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 ## Assets
 
-WIP
+It is important that your vehicle has a unique `assetId` set in the Data Preset File explained above. `assetId` will be used everywhere to determine where assets are stored. All of the following files are required to successfully make a custom vehicle, unless stated otherwise.
+
+### Vehicle Client Preset
+
+#### `vehicle_client_preset_file` = //assets/dscombat/vehicle_client/[`assetId`].json
+
+Vehicle Client Presets have the same format as Json Presets, but they are an asset. Thus they can be modified with resource packs and the server doesn't force synch this data. [Here are some examples.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/assets/dscombat/vehicle_client) Again, note that the file name has to be the same as `assetId`. The following are all the preset parameters for Vehicle Client Presets. The only `presetType` for Vehicle Client Presets is `standard`.
+
+`inventory_background` | RESOURCE_LOCATION | **OPTIONAL** | *The background texture for the vehicle inventory.*
+
+`inventory_slots_pos` | JSON_OBJECT_ARRAY | **OPTIONAL** | *Set the positions of the vehicle inventory slots in the UI. Useful if you want the slot positions to line up with the texture. Otherwise the slots are positioned in a grid.*
+- `slot_name` | STRING | **REQUIRED** | *Must equal the `name` of a slot from `slots`.*
+- `slot_ui_x` | INTEGER | **REQUIRED** | *Horizontal UI coordinate.*
+- `slot_ui_y` | INTEGER | **REQUIRED** | *Vertical UI coordinate.*
+
+`model_data` | JSON_OBJECT | **OPTIONAL** | *If not included, `model_id` will be assumed to be `assetId`, and there won't be any animations.*
+- `model_id` | STRING | **`assetId`** | *The file name of the model used for this vehicle.*
+- `custom_anims` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of custom animations. These animations manipulate individual groups/bones/model parts. multiple animations can be stacked on the same `model_part_key`! There are different animation types, each requiring different parameters. All the parameters will be listed below, but a bit further down an explanation of each animation type will be documented.*
+  - `anim_id` | STRING | **REQUIRED** | *Each animation type will be explained below. Options: `continuous_rotation`, `motor_rotation`, `wheel_rotation`, `input_bound_rotation`, `spinning_radar`, `landing_gear`, `input_bound_translation`, `plane_flap_rotation`, `hitbox_destroy_part`.*
+  - `model_part_key` | STRING | **REQUIRED** | *The name of the bone/group/object within the model that is being animated.*
+  - `pivot` | VEC3 | **ZEROS** | *The pivot point a model part will rotate around. The units are Minecraft pixels or 1/16th of a block.*
+  - `rot_axis` | ENUM | **X** | *The axis the model part rotates around. Options: `X`, `Y`, `Z`.*
+  - `rot_rate` | NUMBER | **0** | *Maximum rotation rate in degrees per tick.*
+  - `input_axis` | ENUM | **PITCH** | *The input axis that controls how much the part rotates. Options: `PITCH`, `YAW`, `ROLL`, `THROTTLE`*
+  - `bound` | NUMBER | **0** | *How for the part rotates in degrees.*
+  - `radar_id` | STRING | **OPTIONAL** | *The `presetId` of the radar that should spin.*
+  - `fold_angle` | NUMBER | **0** | *The angle in degrees the landing gear part rotates while folding.*
+  - `bounds` | VEC3 | **ZEROS** | *The max distance the model part will be translated.*
+  - `hitbox_name` | STRING | **OPTIONAL** | *If a hitbox from `hitboxes` with this `name` gets destroyed, this model pat will disappear.*
+
+#### Custom Animation Types
+
+The following is a description of each Custom Animation Type, and what parameters they need. See `custom_anims` above for documentation on all the parameters.
+
+`continuous_rotation` | `pivot`, `rot_axis`, `rot_rate` | *Continuously rotates the model part at `rot_rate` degrees per tick.*
+
+`motor_rotation` | `pivot`, `rot_axis`, `rot_rate` | *Rotates the model part based on vehicle engine usage. `rot_rate` is the rotation speed in degrees per tick at max throttle. Used in propellers for helicopters, biplanes, submarines, ext...*
+
+`wheel_rotation` | `pivot`, `rot_axis`, `rot_rate` | *Rotates the model part based on ground speed. `rot_rate` is the rotation speed in degrees per second when the vehicle is traveling at 1 block per tick. Used for wheels in cars, and tanks.*
+
+`input_bound_rotation` | `pivot`, `rot_axis`, `input_axis`, `bound` | *Rotates the model part between -`bound` degrees and +`bound` degrees, based on the magnitude of the `input_axis`. Used in flaps for planes, steering wheels for care, and joysticks.*
+
+`plane_flap_rotation` | `pivot`, `rot_axis`, `input_axis`, `bound` | *Same as `input_bound_rotation`, but if a plane inputs flaps down the flaps point down and ignore the input.*
+
+`spinning_radar` | `pivot`, `rot_axis`, `rot_rate`, `radar_id` | *Continuously spins the radar at `rot_rate` degrees per tick. Used on Axcel Truck and E3-Sentry.*
+
+`landing_gear` | `pivot`, `rot_axis`, `fold_angle` | *Do nothing if landing gear are out. If the landing gear are folding in, rotate the landing gear from 0 to `fold_angle` degrees for a couple seconds then disappear.*
+
+`input_bound_translation` | `bounds`, `input_axis` | *Translate the model part from its origin to `bounds` based on the `input_axis`. Used for pedals in planes, and cars.*
+
+`hitbox_destroy_part` | `hitbox_name` | *If the hitbox in `hitboxes` with `name` = `hitbox_name` is destroyed, this model part will disappear. Used in wings on planes.*
+
+### Models
+
+The `obj_model_file` and `mlt_file` are required to add custom models to a resource pack. There are special conventions that you must follow for each file to work. `global_model_transforms_file` is used for scaling and changing the model's pivot point. All three of these files must have the same name: `model_id`!
+
+#### `obj_model_file` = //assets/dscombat/models/entity/[`model_id`].obj
+
+- All bones/groups/objects within the model must have unique names!
+- The model must be facing towards POSITIVE Z! In minecraft and blockbench this is south, or towards the blue arrow!
+
+#### `mlt_file` = //assets/dscombat/models/entity/[`model_id`].mlt
+
+- The `map_Kd` line must follow the resource location format to define the texture location. For example: `map_Kd dscombat:entity/vehicle/alexis_plane/base0`
+
+#### `global_model_transforms_file` = //assets/dscombat/models/entity/[`model_id`].json
+
+- `scale` | NUMBER | **1** | *Scales the entire model in game.*
+- `scalex` | NUMBER | **1** | *Scales the entire model in game on the X axis only.*
+- `scaley` | NUMBER | **1** | *Scales the entire model in game on the Y axis only.*
+- `scalex` | NUMBER | **1** | *Scales the entire model in game on the Z axis only.*
+- `translatex` | NUMBER | **0** | *Translates the entire model on the X axis.*
+- `translatey` | NUMBER | **0** | *Translates the entire model on the Y axis.*
+- `translatez` | NUMBER | **0** | *Translates the entire model on the Z axis.*
+- `rotationx` | NUMBER | **0** | *Rotates the entire model on the X axis in degrees.*
+- `rotationy` | NUMBER | **0** | *Rotates the entire model on the Y axis in degrees.*
+- `rotationz` | NUMBER | **0** | *Rotates the entire model on the Z axis in degrees.*
+
+### Textures
+
+#### `base_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/base[`index`].png
+
+#### `layer_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/layer[`index`].png
+
+### Screen Texture Map
+
+#### `screen_texture_map_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/screens.png
 
 # Weapons
 
