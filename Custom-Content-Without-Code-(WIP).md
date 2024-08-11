@@ -126,7 +126,7 @@ For vehicles the `presetType` determines the entity type that is used to summon 
 
 Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root preset which is called `empty`. The health, armor, movement stats, available part slots, hitboxes, recipe ingredients, ext are all defined in the empty preset. But the empty preset has no engine, no fuel tanks, no weapons, ext. Then there is an `unarmed` preset which puts the `empty` preset id in `copyId` and adds engines and fuel tanks but no weapons. See `slots` for how this is done. This is typically the preset that gets crafted in the vehicle crafting workbench. Then there is the "default" preset which uses the `unarmed` preset id as its `copyId` and adds weapons. The unarmed and default presets all share the same stats, hitboxes, and sounds. But they have different weapon load outs. 
 
-### Full Parameter List (WIP)
+### Full Parameter List
 
 `is_craftable` | BOOLEAN | **FALSE** | *If true, this preset will appear in the Vehicle Workbench. See `ingredients`. This parameter ignores preset inheritance.*
 
@@ -312,13 +312,37 @@ The `obj_model_file` and `mlt_file` are required to add custom models to a resou
 
 ### Textures
 
+[Example textures from the Alexis Plane.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/assets/dscombat/textures/entity/vehicle/alexis_plane)
+
 #### `base_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/base[`index`].png
+
+- There should be `baseTextureVariants` many base texture files.
+- There must be at least 1!
+- `index` counts from 0 to `baseTextureVariants`-1
 
 #### `layer_texture_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/layer[`index`].png
 
+- There should be `textureLayers` many layer texture files.
+- `index` counts from 0 to `textureLayers`-1
+- Layers function like decals. They shouldn't cover the entire model. 
+- If you want the player to have full control of a color, make those pixels `#FFFFFF` white.
+- Must have the same resolution of `base_texture_file`.
+
 ### Screen Texture Map
 
+[Observe this example Screen Map.](https://github.com/1whohears/DiamondStarCombat/blob/1.19.2-dev/src/main/resources/assets/dscombat/textures/entity/vehicle/alexis_plane/screens.png)
+
 #### `screen_texture_map_file` = //assets/dscombat/textures/entity/vehicle/[`assetId`]/screens.png
+
+- Must have the same resolution of `base_texture_file`.
+- Maps UV coordinates on the texture to 3d model coordinates. Thus the screens can fit perfectly onto a vehicle's dash.
+- The screen map reader looks for specific colors to register certain screens. No other colors mater.
+  - `#00FFFF`: Air Radar Screen
+  - `#4CFF00`: Ground Radar Screen
+  - `#7F0000`: Fuel Screen
+  - `#FF00DC`: RWR Screen
+  - `#0026FF`: Heading Screen
+  - `#FFD800`: Air Speed Screen
 
 # Weapons
 
