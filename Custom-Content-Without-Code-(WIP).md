@@ -186,7 +186,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `car` | JSON_OBJECT | **REQUIRED FOR CARS** | *Stats that only cars use are stored here.*
   - `isTank` | BOOLEAN | **FALSE** | *If true, the vehicle will use tank drive physics instead of car drive physics.*
 
-`slots` | JSON_OBJECT_ARRAY | **REQUIRED** | *Set all the slots and their part items in this list. YOU MUST ADD ONE, AND ONLY ONE, PILOT SEAT! Please look at [some examples](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L187) to understand how slots work.*
+`slots` | JSON_OBJECT_ARRAY | **REQUIRED** | *Set all the slots and their part items in this list. YOU MUST ADD ONE, AND ONLY ONE, PILOT SEAT! Please look at [some examples](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L187) to understand how slots work. See **Dev Commands** to test slot positions in game.*
 - `name` | STRING | **REQUIRED** | *ALL SLOTS MUST HAVE UNIQUE NAMES! Add `"slotname.dscombat.[name]": "Name"` to a lang file if the name doesn't have a translation already. There are a few names with unique behavior...`pilot_seat`: Riders of this seat control everything in the vehicle. There can only be ONE pilot seat! `copilot_seat`: Riders of this seat can ONLY shoot weapons in the vehicle.*
 - `slot_type` | STRING | **REQUIRED** | *Determines what kind of parts can be put in this slot. If you hover the mouse cursor above the part item, you can see what slot types the part is compatible with. Options: `seat`, `external`, `external_tough`, `mount_light`, `mount_med`, `mount_heavy`, `mount_tech`, `pylon_light`, `pylon_med`, `pylon_heavy`, `internal`, `tech_internal`, `high_tech_internal`, `internal_gun`, `spin_engine`, `push_engine`, `radial_engine`*
 - `slot_posx` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
@@ -202,7 +202,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
   - `filled` | BOOLEAN | **FALSE** | *If true, the part will be filled in brand new instances of this vehicle.*
   - `param` | STRING | **OPTIONAL** | *If `filled` is true, some parts need an additional parameter to know what to fill the part with. For example, weapons and turrets need a Weapon's `presetId`.*
 
-`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | *The list of custom hitboxes. Each hitbox must have a unique name! If `rootHitboxNoCollide` is true, the first hitbox in this list should be a central or fuselage hitbox. The first hitbox in the list would be what the player interacts with.*
+`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | *The list of custom hitboxes. Each hitbox must have a unique name! If `rootHitboxNoCollide` is true, the first hitbox in this list should be a central or fuselage hitbox. The first hitbox in the list would be what the player interacts with. See **Dev Commands** to test hitbox positions and sizes in game.*
 - `name` | STRING | **REQUIRED** | *Each hitbox must have a unique name! Used as an id by other parts of the mod to check if certain hitboxes were destroyed.*
 - `size` | VEC3 | **REQUIRED** | *The size of the hitbox. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
 - `rel_pos` | VEC3 | **REQUIRED** | *The position of the hitbox relative to the vehicle's origin. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
@@ -229,6 +229,20 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 `sounds` | JSON_OBJECT | **REQUIRED** | *Define what sounds this vehicle uses.*
 - `passengerSoundPack` | STRING | **no_voice** | *Which bitchin betty do you want to listen to? Options: `no_voice`, `eng_non_binary_goober`, `eng_male_1`*
 - `loopSoundType` | STRING | **basic** | *The type of "sound engine" this vehicle uses. Depending on this param, you will need to set additional sounds. Options: `basic`, `fighter_jet`. [Basic Sounds Example.](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/mrbudger_tank_empty.json#L118) [Fighter Jet Sounds Example.](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L332)*
+
+### Dev Commands
+
+These commands allow you to check sizes and positions in game. You have to sit in the pilot seat of a vehicle for them to work. The changes these commands make are not permanent! You must guess and check, once you find values you like you update the json file. The slot and hitbox need to exist already in both commands. 
+
+Also, for some reason the position coordinates are not accurate sometimes. Adding a small number like 0.00001 fixes it. Don't ask why because I have no idea.
+
+#### Test Part Slot Positions
+
+`/debugslotpos <slot_id> <rel_pos>`
+
+#### Test Hitbox Sizes and Positions
+
+`/debughitboxpos <hitbox_name> <size> <rel_pos>`
 
 ## Assets
 
