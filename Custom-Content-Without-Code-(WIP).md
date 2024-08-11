@@ -197,38 +197,38 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `onlyCompatPart` | STRING | **OPTIONAL** | *If set, only part items with this `presetId` will be allowed to be put in this slot.*
 - `linkedHitbox` | STRING | **OPTIONAL** | *If set, if a hitbox from `hitboxes` with this `name` is destroyed, the part in this slot will get damaged.*
 - `data` | JSON_OBJECT | **OPTIONAL** | *Part data goes in here. Don't include if you want the slot to be empty.*
-  - `part` | STRING | **REQUIRED?** | **
-  - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | **
-  - `filled` | BOOLEAN | **FALSE** | **
-  - `param` | STRING | **OPTIONAL** | **
+  - `part` | STRING | **REQUIRED?** | *Either `part` or `itemid` is required, not both. A Part `presetId`. See the [Part Presets in the mod](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/parts) for a list of options. Example `seat`.*
+  - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | *Either `part` or `itemid` is required, not both. A part item resource location. Example: `dscombat:seat`.*
+  - `filled` | BOOLEAN | **FALSE** | *If true, the part will be filled in brand new instances of this vehicle.*
+  - `param` | STRING | **OPTIONAL** | *If `filled` is true, some parts need an additional parameter to know what to fill the part with. For example, weapons and turrets need a Weapon's `presetId`.*
 
-`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
-- `name` | STRING | **REQUIRED** | **
-- `size` | VEC3 | **REQUIRED** | **
-- `rel_pos` | VEC3 | **REQUIRED** | **
-- `max_health` | NUMBER | **REQUIRED** | **
-- `max_armor` | NUMBER | **0** | **
-- `remove_on_destroy` | BOOLEAN | **FALSE** | **
-- `damage_parts` | BOOLEAN | **FALSE** | **
-- `damage_root` | BOOLEAN | **FALSE** | **
+`hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | *The list of custom hitboxes. Each hitbox must have a unique name! If `rootHitboxNoCollide` is true, the first hitbox in this list should be a central or fuselage hitbox. The first hitbox in the list would be what the player interacts with.*
+- `name` | STRING | **REQUIRED** | *Each hitbox must have a unique name! Used as an id by other parts of the mod to check if certain hitboxes were destroyed.*
+- `size` | VEC3 | **REQUIRED** | *The size of the hitbox. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
+- `rel_pos` | VEC3 | **REQUIRED** | *The position of the hitbox relative to the vehicle's origin. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
+- `max_health` | NUMBER | **0** | *If greater than zero, the hitbox will be destroyed if its health is reduced to zero.*
+- `max_armor` | NUMBER | **0** | *The armor stat will take damage before the health.*
+- `remove_on_destroy` | BOOLEAN | **FALSE** | *If true, the hitbox will stop colliding with entities if its health is reduced to zero.*
+- `damage_parts` | BOOLEAN | **FALSE** | *If true, the hitbox will start randomly damaging parts with `linkedHitbox` equal to `name` at %50 health. All of those parts will be destroyed at zero health.*
+- `damage_root` | BOOLEAN | **FALSE** | *If true, the hitbox and the root vehicle health will eat the same damage.*
 
-`ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
-- `num` | INTEGER | **REQUIRED** | **
-- `item` | RESOURCE_LOCATION | **REQUIRED?** | **
-- `tag` | RESOURCE_LOCATION | **REQUIRED?** | **
+`ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of ingredients needed to craft the vehicle in the Vehicle Workbench. Ensure `is_craftable` is set to true.*
+- `num` | INTEGER | **REQUIRED** | *The number of this item needed to craft.*
+- `item` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. The item id of the ingredient. Example: `minecraft:iron_ingot`*
+- `tag` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. If more than one item is compatible with this ingredient, use a tag id. Example: `minecraft:planks`*
 
-`textures` | JSON_OBJECT | **OPTIONAL** | **
-- `baseTextureVariants` | INTEGER | **1** | **
-- `textureLayers` | INTEGER | **0** | **
+`textures` | JSON_OBJECT | **OPTIONAL** | *If you right click a vehicle with a spray can, a custom texture menu pops up. Where the textures are stored will be explained in the assets section.*
+- `baseTextureVariants` | INTEGER | **1** | *How many base textures/skins are available. One can cycle through these in the spray can menu. Must be 1 or more!*
+- `textureLayers` | INTEGER | **0** | *How many layer textures are available. Must be positive!*
 
-`paintjob_color` | INTEGER | **0** | **
+`paintjob_color` | INTEGER | **0** | *This parameter name is misleading and needs to be changed. It is the default base texture index. So if a vehicle has 3 base textures, and you want this preset to always start with the 2nd one, then `paintjob_color` = 1.*
 
-`after_burner_smoke` | JSON_OBJECT_ARRAY | **OPTIONAL** | **
-- `pos` | VEC3 | **REQUIRED** | **
+`after_burner_smoke` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of positions relative to the vehicle's origin for where after burner particles should appear.*
+- `pos` | VEC3 | **REQUIRED** | *Position relative to the vehicle's origin. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
 
-`sounds` | JSON_OBJECT | **REQUIRED** | **
-- `passengerSoundPack` | STRING | **no_voice** | **
-- `loopSoundType` | STRING | **basic** | **
+`sounds` | JSON_OBJECT | **REQUIRED** | *Define what sounds this vehicle uses.*
+- `passengerSoundPack` | STRING | **no_voice** | *Which bitchin betty do you want to listen to? Options: `no_voice`, `eng_non_binary_goober`, `eng_male_1`*
+- `loopSoundType` | STRING | **basic** | *The type of "sound engine" this vehicle uses. Depending on this param, you will need to set additional sounds. Options: `basic`, `fighter_jet`. [Basic Sounds Example.](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/mrbudger_tank_empty.json#L118) [Fighter Jet Sounds Example.](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L332)*
 
 ## Assets
 
