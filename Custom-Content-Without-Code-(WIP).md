@@ -186,19 +186,19 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `car` | JSON_OBJECT | **REQUIRED FOR CARS** | *Stats that only cars use are stored here.*
   - `isTank` | BOOLEAN | **FALSE** | *If true, the vehicle will use tank drive physics instead of car drive physics.*
 
-`slots` | JSON_OBJECT_ARRAY | **REQUIRED** | **
-- `name` | STRING | **REQUIRED** | **
-- `slot_type` | STRING | **REQUIRED** | **
-- `slot_posx` | NUMBER | **0** | **
-- `slot_posy` | NUMBER | **0** | **
-- `slot_posz` | NUMBER | **0** | **
-- `zRot` | NUMBER | **0** | **
-- `locked` | BOOLEAN | **FALSE** | **
-- `onlyCompatPart` | STRING | **OPTIONAL** | **
-- `linkedHitbox` | STRING | **OPTIONAL** | **
-- `data` | JSON_OBJECT | **OPTIONAL** | **
-  - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | **
+`slots` | JSON_OBJECT_ARRAY | **REQUIRED** | *Set all the slots and their part items in this list. YOU MUST ADD ONE, AND ONLY ONE, PILOT SEAT! Please look at [some examples](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L187) to understand how slots work.*
+- `name` | STRING | **REQUIRED** | *ALL SLOTS MUST HAVE UNIQUE NAMES! Add `"slotname.dscombat.[name]": "Name"` to a lang file if the name doesn't have a translation already. There are a few names with unique behavior...`pilot_seat`: Riders of this seat control everything in the vehicle. There can only be ONE pilot seat! `copilot_seat`: Riders of this seat can ONLY shoot weapons in the vehicle.*
+- `slot_type` | STRING | **REQUIRED** | *Determines what kind of parts can be put in this slot. If you hover the mouse cursor above the part item, you can see what slot types the part is compatible with. Options: `seat`, `external`, `external_tough`, `mount_light`, `mount_med`, `mount_heavy`, `mount_tech`, `pylon_light`, `pylon_med`, `pylon_heavy`, `internal`, `tech_internal`, `high_tech_internal`, `internal_gun`, `spin_engine`, `push_engine`, `radial_engine`*
+- `slot_posx` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
+- `slot_posy` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
+- `slot_posz` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
+- `zRot` | NUMBER | **0** | *The rotation of the part in degrees based of what side of the vehicle the part is connected too. If `0`, the part is connected to the top of the vehicle. If `180`, the part is connected to the bottom of the vehicle. If `90`, connected to the right side. If `-90`, connected to the left side. For example, pylons often have `zRot` set to `180` because they are positioned under the wing.*
+- `locked` | BOOLEAN | **FALSE** | *If true, the player will not be allowed to modify the part in this slot.*
+- `onlyCompatPart` | STRING | **OPTIONAL** | *If set, only part items with this `presetId` will be allowed to be put in this slot.*
+- `linkedHitbox` | STRING | **OPTIONAL** | *If set, if a hitbox from `hitboxes` with this `name` is destroyed, the part in this slot will get damaged.*
+- `data` | JSON_OBJECT | **OPTIONAL** | *Part data goes in here. Don't include if you want the slot to be empty.*
   - `part` | STRING | **REQUIRED?** | **
+  - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | **
   - `filled` | BOOLEAN | **FALSE** | **
   - `param` | STRING | **OPTIONAL** | **
 
