@@ -360,16 +360,16 @@ The `obj_model_file` and `mlt_file` are required to add custom models to a resou
 
 # Weapons
 
-WIP
+WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/weapons)
 
 # Radars
 
-WIP
+WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/radars)
 
 # Parts
 
-WIP
+WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/parts)
 
 # Ingredients
 
-WIP
+WIP. Vehicle and Weapon presets use the same ingredient system. See the vehicle 'ingredients' section.
