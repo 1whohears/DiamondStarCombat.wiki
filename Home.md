@@ -4,7 +4,7 @@ If you can't find the answer to your question you can [Join the Discord!](https:
 
 Check out my [YouTube Channel](https://youtu.be/P4Flz0XOtTk) for some guides!
 
-**Note: This wiki is very out of date and is currently being updated!** The last time this wiki was updated was for v0.6. The wiki will be updated for v0.10 
+**Note: Parts of this wiki are out of date and are slowly being updated!** The top of each article will specify the version of the mod that page was written for.
 
 ## Help Wanted
 
