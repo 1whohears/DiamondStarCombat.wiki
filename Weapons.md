@@ -1,3 +1,5 @@
+Last updated for v0.6.0
+
 # Usage
 
 To use a weapon you must have a weapon part (ex: Missile Rack) in one your vehicle's inventory slots. Then once you get in your vehicle, the default switch weapon key is G. By default right click to shoot. 
