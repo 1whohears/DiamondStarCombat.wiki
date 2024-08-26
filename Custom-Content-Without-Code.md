@@ -250,6 +250,8 @@ Also, for some reason the position coordinates are not accurate sometimes. Addin
 
 It is important that your vehicle has a unique `assetId` set in the Data Preset File explained above. `assetId` will be used everywhere to determine where assets are stored. All of the following files are required to successfully make a custom vehicle, unless stated otherwise.
 
+**WARNING: CURRENTLY ASSETS REQUIRE RE-LOGGING TO UPDATE. OTHERWISE, RESOURCE PACKS MAY NOT WORK. F3+T DOESN'T WORK! IN SINGLE PLAYER YOU MUST CLOSE AND REOPEN THE WORLD, IN MULTIPLAYER YOU NEED TO LOG OUT AND THEN REJOIN!**
+
 ### Vehicle Client Preset
 
 **`vehicle_client_preset_file` = //assets/[`namespace`]/vehicle_client/[`assetId`].json**
