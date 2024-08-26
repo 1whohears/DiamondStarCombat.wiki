@@ -1,3 +1,5 @@
+Last updated for v0.6.0
+
 # General Use
 
 Radars are mainly used to find possible target entities for you to shoot with entity tracking missiles. Entities that your radar finds are shown on the radar display in the bottom left, and get a cube drawn around the actual world position of the entity. I call these "Pings." You can left click these pings to highlight them in red. The ping's distance from you and Y coordinate will be displayed above the radar screen in red. Entity Guided Missiles will target that ping.
