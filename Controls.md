@@ -1,3 +1,5 @@
+Last updated for v0.11.0
+
 # Default Key Bindings
 
 ### Movement
@@ -15,7 +17,8 @@
 
 ### Actions
 
-- Open Plane Inventory = U
+- Open Vehicle Inventory = U
+- Open Vehicle Storage = =
 - Switch Weapon = G
 - Switch Weapon Inverse = Unbound
 - Flare = V
@@ -26,6 +29,7 @@
 - Toggle Landing Gear = K
 - Radar Mode Cycle = O
 - Ping Cycle = I
+- Toggle Gimbal Camera = ;
 
 # More Information
 
