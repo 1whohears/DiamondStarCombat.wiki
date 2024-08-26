@@ -1,3 +1,5 @@
+Last updated for v0.6.0
+
 The following is basic information about piloting these vehicle types. It assumes default controls. Best way to learn this stuff (especially plane turning) is to practice in single player via trial and error. Shouldn't take long to get the hang of it though!
 
 # Planes
