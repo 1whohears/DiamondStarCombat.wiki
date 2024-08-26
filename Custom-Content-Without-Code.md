@@ -1,4 +1,4 @@
-If anything is unclear please let me know in the discord so I can update this page!
+This page is updated for v0.11.0. If anything is unclear please let me know in the discord so I can update this page!
 
 # The JSON Preset System
 
