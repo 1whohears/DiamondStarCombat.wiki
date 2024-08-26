@@ -1,3 +1,5 @@
+Last updated for v0.6.0
+
 If the aircraft is on the ground you can press the Plane Menu Button which is U by default. This allows you to add/remove/customize the plane's internal and external parts by putting Part Items in slots. 
 
 You can theoretically give any aircraft any weapon load out. You can also customize the radars, fuel tanks, and engines. 
