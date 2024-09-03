@@ -151,6 +151,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `base_armor` | NUMBER | **0** | *The maximum armor this vehicle can have. Must be positive!* 
 - `armor_damage_threshold` | NUMBER | **0** | *The minimum damage that must be inflicted on a vehicle with armor, before it starts taking damage. Must be positive!*
 - `armor_damage_absorbtion` | NUMBER | **0** | *Must be a value between 0 and 1! The percentage of damage reduced from attacks when the vehicle has armor.*
+- `max_altitude` | NUMBER | **330** | *The maximum altitude a vehicle is allowed to reach. Note: altitude is distance from sea level. Sea level in the overworld is y = 70. So the default max y coordinate is 400.*
 - `throttleup` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle increases per tick when the player inputs Throttle Increase. Must be positive!*
 - `throttledown` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle decreases per tick when the player inputs Throttle Decrease. Must be positive!*
 - `negativeThrottle` | BOOLEAN | **FALSE** | *If true, throttle can be between -1 and 1 allowing for backwards thrust. Used in cars, boats, and submarines. Should be kept as false in planes and helicopters.*
@@ -182,6 +183,8 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
   - `wing_lift_k_graph` | STRING | **fuselage** | *A stat graph id. Must be a stat graph with a `presetType` of `aoaliftk`. [Stat Graphs that come with the mod.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/data/dscombat/stat_graph) Determines the lift coefficient for the wings based on AOA.*
   - `fuselage_lift_k_graph` | STRING | **fuselage** | *A stat graph id. Must be a stat graph with a `presetType` of `aoaliftk`. [Stat Graphs that come with the mod.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/data/dscombat/stat_graph) Determines the lift coefficient for the fuselage based on AOA.*
   - `wing_lift_hitbox_names` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. The percentage of hitboxes in this list that are still alive, is the percentage of `wing_area` used to generate lift.*
+  - `aoa_drag_factor` | NUMBER | **1** | *Scale how much drag high AOA causes.*
+  - `centripetal_scale` | NUMBER | **0.4** | *Scale the horizontal force wings generate.*
 - `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | *Stats that only helicopters use are stored here.*
   - `heliLiftFactor` | NUMBER | **1** | *Make this value bigger if you want the helicopter to support more weight. Must be positive!*
   - `alwaysLandingGear` | BOOLEAN | **FALSE** | *If true, the helicopter's landing gear is always active.*
