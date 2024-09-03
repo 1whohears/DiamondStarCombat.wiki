@@ -28,6 +28,8 @@ Note: PERCENTAGE is an INTEGER, but see these examples: `100 = %100 = 1`, `29 = 
 
 `itemCooldownVehicleShoot` | INTEGER | **30** | *Time in seconds, before a vehicle can be turned into an item, after firing a weapon. Set to 0 to disable.*
 
+`removeDeadVehiclesTime` | INTEGER | **-1** | *Time in seconds, before a dead vehicle despawns. Use -1 to disable.*
+
 ## Damage
 
 `vehicleArmorStrengthPercent` | PERCENTAGE | **100** | *Modify how much damage vehicle armor absorbs by percentage.*
