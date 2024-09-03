@@ -1,4 +1,4 @@
-This page is updated for v0.11.0. If anything is unclear please let me know in the discord so I can update this page!
+This page is updated for v0.11.1. If anything is unclear please let me know in the discord so I can update this page!
 
 # The JSON Preset System
 
@@ -252,8 +252,6 @@ Also, for some reason the position coordinates are not accurate sometimes. Addin
 ## Assets
 
 It is important that your vehicle has a unique `assetId` set in the Data Preset File explained above. `assetId` will be used everywhere to determine where assets are stored. All of the following files are required to successfully make a custom vehicle, unless stated otherwise.
-
-**WARNING: CURRENTLY ASSETS REQUIRE RE-LOGGING TO UPDATE. OTHERWISE, RESOURCE PACKS MAY NOT WORK. F3+T DOESN'T WORK! IN SINGLE PLAYER YOU MUST CLOSE AND REOPEN THE WORLD, IN MULTIPLAYER YOU NEED TO LOG OUT AND THEN REJOIN!**
 
 ### Vehicle Client Preset
 
