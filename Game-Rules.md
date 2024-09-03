@@ -1,4 +1,4 @@
-This page is updated for v0.11.0.
+This page is updated for v0.11.1.
 
 A list of custom game rules added by Diamond Star Combat. They are documented in the following format:
 
