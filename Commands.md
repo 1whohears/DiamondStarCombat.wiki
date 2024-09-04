@@ -1,4 +1,4 @@
-Updated for v0.11.0
+Updated for v0.11.1
 
 # Give Vehicle
 
@@ -11,11 +11,3 @@ Gives the player or optionally the specified players a vehicle item with the pre
 `/missile <target> <pos> [weapon] [owner]`
 
 Shoots a missile from `pos`, towards the `target` entity. The default weapon used is aim120b. The missile has no owner by default.
-
-# Test Slot Position
-
-WIP
-
-# Test Hitbox Size and Position
-
-WIP
