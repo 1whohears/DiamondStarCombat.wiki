@@ -73,6 +73,8 @@ Can determine if the preset is a plane or a boat for example. Scroll down to see
 
 `priority` | INTEGER | **0** | *If another preset with the same `presetId` is found, the preset with the highest `priority` will be the one that is used.*
 
+`sort_factor` | INTEGER | **0** | *Presets with lower sort factors are sorted before presets with higher sort factors. This is useful for the crafting workbenches if you want a preset to be listed before/after others.*
+
 ### Preset Inheritance 
 
 The `copyId` parameter allows a preset inherit all the stats from the preset with that id. This lets you make multiple presets with similar stats without copying and pasting the same file multiple times. One can also "override" parent stats in the child preset. Additionally, one can make the inheritance tree as long as they want. 
@@ -108,7 +110,7 @@ Notice that `presetId` and `presetType` still must be defined in all examples. B
 
 # Vehicles
 
-Vehicle presets are the most technical presets to design as you'd expect. If your goal is to make a custom vehicle, you are going to need to create a vehicle preset within a datapack, and then create several assets and make sure they are all in the right folders. I will document every parameter within the json files, and every asset you will need to make your dream custom vehicle operational. This information will also be useful if you merely want to modify some of the vehicles that are in the base mod. 
+Vehicle presets are the most complex presets to design as you'd expect. If your goal is to make a custom vehicle, you are going to need to create a vehicle preset within a datapack, and then create several assets and make sure they are all in the right folders. I will document every parameter within the json files, and every asset you will need to make your dream custom vehicle operational. This information will also be useful if you merely want to modify some of the vehicles that are in the base mod. 
 
 ## Data
 
@@ -130,7 +132,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 ### Full Parameter List
 
-`is_craftable` | BOOLEAN | **FALSE** | *If true, this preset will appear in the Vehicle Workbench. See `ingredients`. This parameter ignores preset inheritance.*
+`is_craftable` | BOOLEAN | **FALSE** | *This parameter lies and is only used by my automatic preset generator. It doesn't actually make a vehicle preset appear in the vehicle workbench. You need to add a recipe json file to the recipes data folder. See [example preset recipe that comes with the mod](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/recipes/workbench_vehicle_alexis_plane_unarmed.json)*
 
 `item` | RESOURCE_LOCATION | **REQUIRED** | *The item this vehicle can be turned into. Must be a vehicle item! Either use a vehicle item that is already in diamond star combat, or create a mod that adds a custom item.*
 
