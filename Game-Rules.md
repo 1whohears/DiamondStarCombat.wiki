@@ -54,6 +54,10 @@ Note: PERCENTAGE is an INTEGER, but see these examples: `100 = %100 = 1`, `29 = 
 
 `broadcastMissileHitTeamOnly` | BOOLEAN | **FALSE** | *If true, a missile collide message will appear in chat when a missile hits another player's vehicle. The message will be sent to team mates only.*
 
+`vehicleForcePublicPerm` | BOOLEAN | **FALSE** | *If enabled, all vehicles will be forced into public perm mode.*
+
+`canVehicleItemWhileMoving` | BOOLEAN | **FALSE** | *If enabled, players will be allowed to turn their vehicle into an item while moving.*
+
 # Mobs
 
 `mobsRideVehicles` | BOOLEAN | **TRUE** | *If true, mobs will be able to ride passenger seats in vehicles.*
@@ -63,6 +67,12 @@ Note: PERCENTAGE is an INTEGER, but see these examples: `100 = %100 = 1`, `29 = 
 `mobsTickRadar` | BOOLEAN | **TRUE** | *If true, mobs will be able to activate the radars in vehicles they ride.*
 
 `mobTurretVerticalRange` | INTEGER | **500** | *The maximum vertical range a mob riding a turret could target something from.*
+
+# Blocks
+
+`weaponsBreakBlocks` | BOOLEAN | **TRUE** | *If Weapons like bullets can break weak blocks.*
+
+`vehicleTrample` | BOOLEAN | **TRUE**| *If enabled, vehicles will be able to trample/break weak blocks/crops.*
 
 # Other
 
