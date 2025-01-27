@@ -1,4 +1,4 @@
-This page is updated for v0.11.1. If anything is unclear please let me know in the discord so I can update this page!
+This page is updated for v0.12.5. If anything is unclear please let me know in the discord so I can update this page!
 
 # The JSON Preset System
 
@@ -132,11 +132,13 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 
 ### Full Parameter List
 
-`is_craftable` | BOOLEAN | **FALSE** | *This parameter lies and is only used by my automatic preset generator. It doesn't actually make a vehicle preset appear in the vehicle workbench. You need to add a recipe json file to the recipes data folder. See [example preset recipe that comes with the mod](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/recipes/workbench_vehicle_alexis_plane_unarmed.json)*
+`is_craftable` | BOOLEAN | **false** | *This parameter lies and is only used by my automatic preset generator. It doesn't actually make a vehicle preset appear in the vehicle workbench. You need to add a recipe json file to the recipes data folder. See [example preset recipe that comes with the mod](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/recipes/workbench_vehicle_alexis_plane_unarmed.json)*
 
-`item` | RESOURCE_LOCATION | **REQUIRED** | *The item this vehicle can be turned into. Must be a vehicle item! Either use a vehicle item that is already in diamond star combat, or create a mod that adds a custom item.*
+`item` | RESOURCE_LOCATION | **dscombat:vehicle** | *Only change this if you make a mod that adds a new item that extends the ItemVehicle class!*
 
-`landing_gear` | BOOLEAN | **FALSE** | *If this vehicle uses landing gear like a plane or a helicopter, set this to true. That way when you spawn a new vehicle on the ground, its landing gear are already activated.*
+`display_name_base` | STRING | **item.dscombat.`assetId`** | *Define a translation key that identifies this vehicle type without any preset desciptors. For example if `displayName` = Default Alexis Plane then `display_name_base` = Alexis Plane*
+
+`landing_gear` | BOOLEAN | **false** | *If this vehicle uses landing gear like a plane or a helicopter, set this to true. That way when you spawn a new vehicle on the ground, its landing gear are already activated.*
 
 `health` | NUMBER | **0** | *The initial health a vehicle spawns with. Should be equal to `max_health`. Yes you need to define `health` and `max_health` separately. Must be positive!*
 
@@ -156,7 +158,7 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `max_altitude` | NUMBER | **330** | *The maximum altitude a vehicle is allowed to reach. Note: altitude is distance from sea level. Sea level in the overworld is y = 70. So the default max y coordinate is 400.*
 - `throttleup` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle increases per tick when the player inputs Throttle Increase. Must be positive!*
 - `throttledown` | NUMBER | **0.01** | *Throttle is a number that can be between 0 and 1. This is the amount throttle decreases per tick when the player inputs Throttle Decrease. Must be positive!*
-- `negativeThrottle` | BOOLEAN | **FALSE** | *If true, throttle can be between -1 and 1 allowing for backwards thrust. Used in cars, boats, and submarines. Should be kept as false in planes and helicopters.*
+- `negativeThrottle` | BOOLEAN | **false** | *If true, throttle can be between -1 and 1 allowing for backwards thrust. Used in cars, boats, and submarines. Should be kept as false in planes and helicopters.*
 - `turn_radius` | NUMBER | **100** | *The minimum turn radius when the vehicle drives on the ground. Must be positive!*
 - `maxroll` | NUMBER | **0** | *The maximum change in roll that the vehicle can perform when the player inputs roll left or right in degrees per tick. Must be positive!*
 - `maxpitch` | NUMBER | **0** | *The maximum change in pitch that the vehicle can perform when the player inputs pitch up or down in degrees per tick. Must be positive!*
@@ -170,16 +172,20 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `crashExplosionRadius` | NUMBER | **0** | *The radius of an explosion if the vehicle crashes into an obstacle. If no explosion is wanted then keep it at zero.*
 - `cameraDistance` | NUMBER | **4** | *The distance the pilot's third person camera is from the player head. The vanilla/default distance is 4. Must be greater than zero!*
 - `mastType` | ENUM | **NONE** | *The kind of mast that external radars will sit on. Mostly used for boats. Options: `NONE`, `THIN`, `NORMAL`, `LARGE`*
-- `rootHitboxNoCollide` | BOOLEAN | **FALSE** | *If true, entities no longer collide with the main hitbox of the vehicle and players cant damage or interact with it either. Entities will only collide with the rotable hitboxes within `hitboxes` instead. Players can interact/right click the first hitbox in the `hitboxes` list. The root hitbox will still handle block collisions regardless. When you enable hitboxes (F3+B) the root hitbox is the white box, and the rotable `hitboxes` are the orange boxes.*
+- `rootHitboxNoCollide` | BOOLEAN | **false** | *If true, entities no longer collide with the main hitbox of the vehicle and players cant damage or interact with it either. Entities will only collide with the rotable hitboxes within `hitboxes` instead. Players can interact/right click the first hitbox in the `hitboxes` list. The root hitbox will still handle block collisions regardless. When you enable hitboxes (F3+B) the root hitbox is the white box, and the rotable `hitboxes` are the orange boxes.*
 - `entity_size_xz` | NUMBER | **4** | *The horizontal size of the root hitbox. Must be greater than zero!*
 - `entity_size_y` | NUMBER | **4** | *The vertical size of the root hitbox. Must be greater than zero!*
 - `groundXTilt` | NUMBER | **0** | *The angle in degrees that the vehicle should tilt up when on the ground. Used in WW2 style planes where the nose points up while on the ground.*
 - `hitboxes_control_pitch` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's pitch.*
 - `hitboxes_control_yaw` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's yaw.*
 - `hitboxes_control_roll` | STRING_ARRAY | **OPTIONAL** | *A list of names from `hitboxes`. If all these boxes are destroyed, the player can no longer control the vehicle's roll.*
+- `max_push_thrust_per_engine` | NUMBER | **OPTIONAL** | *Override the engine item stats with vehicle specific push thrust per engine. Use `onlyCompatPart` in `slots` to require a specific engine.*
+- `max_spin_thrust_per_engine` | NUMBER | **OPTIONAL** | *Override the engine item stats with vehicle specific spin thrust per engine. Use `onlyCompatPart` in `slots` to require a specific engine.*
+- `heat_per_engine` | NUMBER | **OPTIONAL** | *Override the engine item stats with vehicle specific engine heat. Use `onlyCompatPart` in `slots` to require a specific engine.*
+- `fuel_consume_per_engine` | NUMBER | **OPTIONAL** | *Override the engine item stats with vehicle specific fuel consumed per tick per engine. Use `onlyCompatPart` in `slots` to require a specific engine.*
 - `plane` | JSON_OBJECT | **REQUIRED FOR PLANES** | *Stats that only planes used are stored here.*
   - `flapsAOABias` | NUMBER | **8** | *If the plane's flaps are down, the plane's AOA is increased by this value in degrees. Some planes need an AOA greater than zero to take off, so they need their flaps to be down.*
-  - `canAimDown` | BOOLEAN | **FALSE** | *If true, a plane can press the Special 2 key to point the nose gun down about 25 degrees.*
+  - `canAimDown` | BOOLEAN | **false** | *If true, a plane can press the Special 2 key to point the nose gun down about 25 degrees.*
   - `wing_area` | NUMBER | **10** | *Surface area of the plane's wings. A higher value means more lift generated from the wings. Must be positive!*
   - `fuselage_lift_area` | NUMBER | **0** | *Surface area of the plane's fuselage. A higher value means more lift generated from the fuselage. Must be positive!*
   - `wing_lift_k_graph` | STRING | **fuselage** | *A stat graph id. Must be a stat graph with a `presetType` of `aoaliftk`. [Stat Graphs that come with the mod.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/data/dscombat/stat_graph) Determines the lift coefficient for the wings based on AOA.*
@@ -189,9 +195,9 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
   - `centripetal_scale` | NUMBER | **0.4** | *Scale the horizontal force wings generate.*
 - `heli` | JSON_OBJECT | **REQUIRED FOR HELICOPTERS** | *Stats that only helicopters use are stored here.*
   - `heliLiftFactor` | NUMBER | **1** | *Make this value bigger if you want the helicopter to support more weight. Must be positive!*
-  - `alwaysLandingGear` | BOOLEAN | **FALSE** | *If true, the helicopter's landing gear is always active.*
+  - `alwaysLandingGear` | BOOLEAN | **false** | *If true, the helicopter's landing gear is always active.*
 - `car` | JSON_OBJECT | **REQUIRED FOR CARS** | *Stats that only cars use are stored here.*
-  - `isTank` | BOOLEAN | **FALSE** | *If true, the vehicle will use tank drive physics instead of car drive physics.*
+  - `isTank` | BOOLEAN | **false** | *If true, the vehicle will use tank drive physics instead of car drive physics.*
 
 `slots` | JSON_OBJECT_ARRAY | **REQUIRED** | *Set all the slots and their part items in this list. YOU MUST ADD ONE, AND ONLY ONE, PILOT SEAT! Please look at [some examples](https://github.com/1whohears/DiamondStarCombat/blob/c8af802ba55b345cda7953846bca5734c18822a7/src/generated/resources/data/dscombat/vehicle/alexis_plane_empty.json#L187) to understand how slots work. See **Dev Commands** to test slot positions in game.*
 - `name` | STRING | **REQUIRED** | *ALL SLOTS MUST HAVE UNIQUE NAMES! Add `"slotname.dscombat.[name]": "Name"` to a lang file if the name doesn't have a translation already. There are a few names with unique behavior...`pilot_seat`: Riders of this seat control everything in the vehicle. There can only be ONE pilot seat! `copilot_seat`: Riders of this seat can ONLY shoot weapons in the vehicle.*
@@ -200,13 +206,13 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `slot_posy` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
 - `slot_posz` | NUMBER | **0** | *Where on the vehicle, this slot is positioned. Used for external parts like seats, turrets, and weapons.*
 - `zRot` | NUMBER | **0** | *The rotation of the part in degrees based of what side of the vehicle the part is connected too. If `0`, the part is connected to the top of the vehicle. If `180`, the part is connected to the bottom of the vehicle. If `90`, connected to the right side. If `-90`, connected to the left side. For example, pylons often have `zRot` set to `180` because they are positioned under the wing.*
-- `locked` | BOOLEAN | **FALSE** | *If true, the player will not be allowed to modify the part in this slot.*
+- `locked` | BOOLEAN | **false** | *If true, the player will not be allowed to modify the part in this slot.*
 - `onlyCompatPart` | STRING | **OPTIONAL** | *If set, only part items with this `presetId` will be allowed to be put in this slot.*
 - `linkedHitbox` | STRING | **OPTIONAL** | *If set, if a hitbox from `hitboxes` with this `name` is destroyed, the part in this slot will get damaged.*
 - `data` | JSON_OBJECT | **OPTIONAL** | *Part data goes in here. Don't include if you want the slot to be empty.*
   - `part` | STRING | **REQUIRED?** | *Either `part` or `itemid` is required, not both. A Part `presetId`. See the [Part Presets in the mod](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/parts) for a list of options. Example `seat`.*
   - `itemid` | RESOURCE_LOCATION | **REQUIRED?** | *Either `part` or `itemid` is required, not both. A part item resource location. Example: `dscombat:seat`.*
-  - `filled` | BOOLEAN | **FALSE** | *If true, the part will be filled in brand new instances of this vehicle.*
+  - `filled` | BOOLEAN | **false** | *If true, the part will be filled in brand new instances of this vehicle.*
   - `param` | STRING | **OPTIONAL** | *If `filled` is true, some parts need an additional parameter to know what to fill the part with. For example, weapons and turrets need a Weapon's `presetId`.*
 
 `hitboxes` | JSON_OBJECT_ARRAY | **OPTIONAL** | *The list of custom hitboxes. Each hitbox must have a unique name! If `rootHitboxNoCollide` is true, the first hitbox in this list should be a central or fuselage hitbox. The first hitbox in the list would be what the player interacts with. See **Dev Commands** to test hitbox positions and sizes in game.*
@@ -215,11 +221,11 @@ Preset Inheritance is used a lot in vehicles. Each vehicle has a base/root prese
 - `rel_pos` | VEC3 | **REQUIRED** | *The position of the hitbox relative to the vehicle's origin. Assumes the vehicle is facing directly south. Thus, positive Z is forward, positive X is left, and positive Y is up.*
 - `max_health` | NUMBER | **0** | *If greater than zero, the hitbox will be destroyed if its health is reduced to zero.*
 - `max_armor` | NUMBER | **0** | *The armor stat will take damage before the health.*
-- `remove_on_destroy` | BOOLEAN | **FALSE** | *If true, the hitbox will stop colliding with entities if its health is reduced to zero.*
-- `damage_parts` | BOOLEAN | **FALSE** | *If true, the hitbox will start randomly damaging parts with `linkedHitbox` equal to `name` at %50 health. All of those parts will be destroyed at zero health.*
-- `damage_root` | BOOLEAN | **FALSE** | *If true, the hitbox and the root vehicle health will eat the same damage.*
+- `remove_on_destroy` | BOOLEAN | **false** | *If true, the hitbox will stop colliding with entities if its health is reduced to zero.*
+- `damage_parts` | BOOLEAN | **false** | *If true, the hitbox will start randomly damaging parts with `linkedHitbox` equal to `name` at %50 health. All of those parts will be destroyed at zero health.*
+- `damage_root` | BOOLEAN | **false** | *If true, the hitbox and the root vehicle health will eat the same damage.*
 
-`ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of ingredients needed to craft the vehicle in the Vehicle Workbench. Ensure `is_craftable` is set to true.*
+`ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of ingredients needed to craft the vehicle in the Vehicle Workbench. You need to add a recipe json file to the recipes folder in order for these vehicles to appear in the Vehicle Workbench. Scroll down to Vehicle Recipes.*
 - `num` | INTEGER | **REQUIRED** | *The number of this item needed to craft.*
 - `item` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. The item id of the ingredient. Example: `minecraft:iron_ingot`*
 - `tag` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. If more than one item is compatible with this ingredient, use a tag id. Example: `minecraft:planks`*
@@ -251,6 +257,19 @@ Also, for some reason the position coordinates are not accurate sometimes. Addin
 
 `/debughitboxpos <hitbox_name> <size> <rel_pos>`
 
+### Vehicle Recipes
+
+In order for your custom vehicle to appear in the Vehicle Workbench you need to add a recipe json file to `//data/[namespace]/recipes/workbench_vehicle_[presetId].json`
+
+An example of the Unarmed Alexis Plane recipe can be seen below. Replace `alexis_plane_unarmed` with your plane's `presetId`. The Vehicle Workbench will use the items defined in `ingredients` in the vehicle preset file. 
+
+```
+{
+  "type": "dscombat:aircraft_workbench",
+  "presetId": "alexis_plane_unarmed"
+}
+```
+
 ## Assets
 
 It is important that your vehicle has a unique `assetId` set in the Data Preset File explained above. `assetId` will be used everywhere to determine where assets are stored. All of the following files are required to successfully make a custom vehicle, unless stated otherwise.
@@ -269,7 +288,7 @@ Vehicle Client Presets have the same format as Json Presets, but they are an ass
 - `slot_ui_y` | INTEGER | **REQUIRED** | *Vertical UI coordinate.*
 
 `model_data` | JSON_OBJECT | **OPTIONAL** | *If not included, `model_id` will be assumed to be `assetId`, and there won't be any animations.*
-- `model_id` | STRING | **`assetId`** | *The file name of the model used for this vehicle.*
+- `model_id` | STRING | **`assetId`** | *The file name of the model used for this vehicle. Scroll down to the Models section for more information.*
 - `custom_anims` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of custom animations. These animations manipulate individual groups/bones/model parts. multiple animations can be stacked on the same `model_part_key`! There are different animation types, each requiring different parameters. All the parameters will be listed below, but a bit further down an explanation of each animation type will be documented.*
   - `anim_id` | STRING | **REQUIRED** | *Each animation type will be explained below. Options: `continuous_rotation`, `motor_rotation`, `wheel_rotation`, `input_bound_rotation`, `spinning_radar`, `landing_gear`, `input_bound_translation`, `plane_flap_rotation`, `hitbox_destroy_part`.*
   - `model_part_key` | STRING | **REQUIRED** | *The name of the bone/group/object within the model that is being animated.*
@@ -305,32 +324,6 @@ The following is a description of each Custom Animation Type, and what parameter
 
 `hitbox_destroy_part` | `hitbox_name` | *If the hitbox in `hitboxes` with `name` = `hitbox_name` is destroyed, this model part will disappear. Used in wings on planes.*
 
-### Models
-
-The `obj_model_file` and `mlt_file` are required to add custom models to a resource pack. There are special conventions that you must follow for each file to work. `global_model_transforms_file` is used for scaling and changing the model's pivot point. All three of these files must have the same name: `model_id`!
-
-**`obj_model_file` = //assets/[`namespace`]/models/entity/[`model_id`].obj**
-
-- All bones/groups/objects within the model must have unique names!
-- The model must be facing towards POSITIVE Z! In minecraft and blockbench this is south, or towards the blue arrow!
-
-**`mlt_file` = //assets/[`namespace`]/models/entity/[`model_id`].mlt**
-
-- The `map_Kd` line must follow the resource location format to define the texture location. For example: `map_Kd dscombat:entity/vehicle/alexis_plane/base0`
-
-**`global_model_transforms_file` = //assets/[`namespace`]/models/entity/[`model_id`].json**
-
-- `scale` | NUMBER | **1** | *Scales the entire model in game.*
-- `scalex` | NUMBER | **1** | *Scales the entire model in game on the X axis only.*
-- `scaley` | NUMBER | **1** | *Scales the entire model in game on the Y axis only.*
-- `scalex` | NUMBER | **1** | *Scales the entire model in game on the Z axis only.*
-- `translatex` | NUMBER | **0** | *Translates the entire model on the X axis.*
-- `translatey` | NUMBER | **0** | *Translates the entire model on the Y axis.*
-- `translatez` | NUMBER | **0** | *Translates the entire model on the Z axis.*
-- `rotationx` | NUMBER | **0** | *Rotates the entire model on the X axis in degrees.*
-- `rotationy` | NUMBER | **0** | *Rotates the entire model on the Y axis in degrees.*
-- `rotationz` | NUMBER | **0** | *Rotates the entire model on the Z axis in degrees.*
-
 ### Textures
 
 [Example textures from the Alexis Plane.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/main/resources/assets/dscombat/textures/entity/vehicle/alexis_plane)
@@ -358,17 +351,169 @@ The `obj_model_file` and `mlt_file` are required to add custom models to a resou
 - Must have the same resolution of `base_texture_file`.
 - Maps UV coordinates on the texture to 3d model coordinates. Thus the screens can fit perfectly onto a vehicle's dash.
 - The screen map reader looks for specific colors to register certain screens. No other colors mater.
+  - `#008282`: Big Radar Screen
   - `#00FFFF`: Air Radar Screen
   - `#4CFF00`: Ground Radar Screen
   - `#7F0000`: Fuel Screen
   - `#FF00DC`: RWR Screen
   - `#0026FF`: Heading Screen
+  - `#008718`: Turn Coordinator Screen
+  - `#7F3300`: Attitude Indicator Screen
+  - `#840084`: Altimeter Screen
   - `#FFD800`: Air Speed Screen
 
 # Weapons
 
-WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/weapons)
+## Data
 
+[Here are some example presets to get started with!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/weapons)
+
+### Available Preset Types (`presetType`)
+
+- `none`: Used for the "Safety" weapon option.
+- `bullet`: Bullets are bullets.
+- `bomb`: Drops a Christmas present that has no internal propulsion. 
+- `bunker_buster`: A bomb that breaks a bunch of blocks before exploding.
+- `pos_missile`: A missile that goes to the position the pilot picks.
+- `ir_missile`: A missile that tracks heat sources.
+- `track_missile`: A missile that tracks the entity that the player selects with their radar.
+- `torpedo`: Same as track missile, but it doesn't explode in water.
+- `anti_radar_missile`: These missiles target radar sources.
+
+### All Weapons Parameter List
+
+`maxAge` | NUMBER | **0** | *The max age in ticks before the weapon entity despawns.*
+
+`fireRate` | NUMBER | **0** | *The length of cooldown in ticks before another weapon can be fired.*
+
+`canShootOnGround` | BOOLEAN | **false** | *If true, this weapon can be shot while the owner vehicle is on the ground.*
+
+`entityTypeKey` | RESOURCE_LOCATION | **OPTIONAL** | *The entity id that this wepaon uses. DO NOT OVERRIDE unless you coded a custom entity type!*
+
+`shootSoundKey` | RESOURCE_LOCATION | **dscombat:bullet_shoot_1** | *The sound that plays when this weapon is fired.*
+
+`compatibleWeaponPart` | STRING_ARRAY | **OPTIONAL** | *A list of Weapon Parts Ids and/or Turret Ids. These are the "guns" that this weapon is compatible with. [See here for a list of all parts!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/parts)*
+
+`itemKey` | RESOURCE_LOCATION | **dscombat:ammo** | *Can also be set to `dscombat:bullet`, `dscombat:bomb`, or `dscombat:missile`.*
+
+`modelId` | STRING | **`presetId`** | *The file name of the model that this weapon uses. Scroll down to the Models section for more info.*
+
+`icon` | FULL_RESOURCE_LOCATION | **dscombat:textures/ui/weapon_icons/default.png** | *The texture that the weapon select UI uses. All weapon preset types already have their own default texture. But you can override it.*
+
+`craftNum` | NUMBER | **0** | *How many ammo items are crafted from one set of `ingredients`.*
+
+`ingredients` | JSON_OBJECT_ARRAY | **OPTIONAL** | *A list of ingredients needed to craft the weapon in the Weapons Workbench. You need to add a recipe json file to the recipes folder. Scroll down to Weapon Recipes.*
+- `num` | INTEGER | **REQUIRED** | *The number of this item needed to craft.*
+- `item` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. The item id of the ingredient. Example: `minecraft:iron_ingot`*
+- `tag` | RESOURCE_LOCATION | **REQUIRED?** | *Either `item` or `tag` is required, NOT BOTH. If more than one item is compatible with this ingredient, use a tag id. Example: `minecraft:planks`*
+
+### Bullet Parameter List
+
+`presetType` = `bullet`
+
+Includes all stats listed in **All Weapons Parameter List**.
+
+`damage` | NUMBER | **0** | *How much damage the bullet does.*
+
+`speed` | NUMBER | **0** | *The speed in blocks per tick the bullet moves.*
+
+`inaccuracy` | NUMBER | **0** | *When the bullet is fired a random degree angle between 0 and this value is selected which is added to the aiming angle.*
+
+`explosive` | BOOLEAN | **false** | *If this bullet explodes when it hits the ground or entity.*
+
+`destroyTerrain` | BOOLEAN | **false** | *If the explosion breaks blocks.*
+
+`causesFire` | BOOLEAN | **false** | *If the explosion causes fire.*
+
+`explosionRadius` | NUMBER | **0** | *The size in blocks of the explosion.*
+
+`explodeNum` | NUMBER | **1** | *How many times the bullet explodes when it hits the ground or an entity.*
+
+### Bomb Parameter List
+
+`presetType` = `bomb`
+
+Includes all stats listed in **All Weapons Parameter List**, and **Bullet Parameter List**.
+
+### Bunker Buster Parameter List
+
+`presetType` = `bunker_buster`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, and **Bomb Parameter List**.
+
+`blockStrength` | NUMBER | **0** | *A block's mining strength subtracts from this value. Once it reaches zero it explodes.*
+
+### Missile Parameter List
+
+Includes all stats listed in **All Weapons Parameter List**, and **Bullet Parameter List**
+
+`turnRadius` | NUMBER | **500** | *The turn radius of missiles in blocks.*
+
+`acceleration` | NUMBER | **0** | *The acceleration of missiles in blocks/tick/tick.*
+
+`fuseDist` | NUMBER | **1** | *If the missile is within this distance of its target, it will detonate.*
+
+`fov` | NUMBER | **-1** | *Set to -1 to allow the missile to see targets all around it. Any other values lets it see in that degree field of view.*
+
+`bleed` | NUMBER | **0** | *A constant where the higher the value, the faster the missile looses its speed when turning.*
+
+`fuelTicks` | NUMBER | **`maxAge`** | *If a missile has fuel, it will continue to accelerate. When it runs out of fuel after this many ticks it will start loosing speed based on `bleed`.*
+
+`seeThroWater` | NUMBER | **0** | *How many blocks of water a missile can see its target through.*
+
+`seeThroBlock` | NUMBER | **0** | *How many solid blocks a missile can see its target through.*
+
+### Position Missile Parameter List
+
+`presetType` = `pos_missile`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, and **Missile Parameter List**.
+
+### IR Missile Parameter List
+
+`presetType` = `ir_missile`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, and **Missile Parameter List**.
+
+`flareResistance` | NUMBER | **1** | *Must be 0 or greater. 0 makes it ignore flares. Less than 1 makes it less likely to target a flare. 1 makes it treat flares and heat from vehicles equally. Greater than 1 makes it more likely to target a flare.*
+
+### Track Missile Parameter List
+
+`presetType` = `track_missile`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, and **Missile Parameter List**.
+
+`targetType` | ENUM | **AIR** | *If the missile can target AIR, GROUND, or WATER targets.*
+
+`activeTrack` | BOOLEAN | **true** | *If `true`, the missile can track targets with its own radar. If `false`, the parent vehicle's radar has to guide the missile to the target.*
+
+### Torpedo Missile Parameter List
+
+`presetType` = `torpedo`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, **Missile Parameter List**, and **Track Missile Parameter List**.
+
+### Anti Radar Missile Parameter List
+
+`presetType` = `anti_radar_missile`
+
+Includes all stats listed in **All Weapons Parameter List**, **Bullet Parameter List**, and **Missile Parameter List**.
+
+`scan_range` | NUMBER | **0** | *How far in blocks can this missile see radar sources.*
+
+### Weapon Recipes
+
+In order for your custom weapon to appear in the Weapons Workbench you need to add a recipe json file to `//data/[namespace]/recipes/workbench_weapon_[presetId].json`
+
+An example of the 10mm Bullet recipe can be seen below. Replace `10mm` with your weapon's `presetId`. The Weapons Workbench will use the items defined in `ingredients` in the weapon preset file. 
+
+```
+{
+  "type": "dscombat:weapon_workbench",
+  "presetId": "10mm"
+}
+```
+ 
 # Radars
 
 WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/radars)
@@ -377,6 +522,28 @@ WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondSt
 
 WIP. [Please see these examples for now!](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/parts)
 
-# Ingredients
+# Models
 
-WIP. Vehicle and Weapon presets use the same ingredient system. See the vehicle 'ingredients' section.
+The `obj_model_file` and `mlt_file` are required to add custom models to a resource pack. Vehicles, Weapons, and Parts all use Obj Models. There are special conventions that you must follow for each file to work. `global_model_transforms_file` is used for scaling and changing the model's pivot point. All three of these files must have the same name: `model_id`!
+
+**`obj_model_file` = //assets/[`namespace`]/models/entity/[`model_id`].obj**
+
+- All bones/groups/objects within the model must have unique names!
+- The model must be facing towards POSITIVE Z! In minecraft and blockbench this is south, or towards the blue arrow!
+
+**`mlt_file` = //assets/[`namespace`]/models/entity/[`model_id`].mlt**
+
+- The `map_Kd` line must follow the resource location format to define the texture location. For example: `map_Kd dscombat:entity/vehicle/alexis_plane/base0`
+
+**`global_model_transforms_file` = //assets/[`namespace`]/models/entity/[`model_id`].json**
+
+- `scale` | NUMBER | **1** | *Scales the entire model in game.*
+- `scalex` | NUMBER | **1** | *Scales the entire model in game on the X axis only.*
+- `scaley` | NUMBER | **1** | *Scales the entire model in game on the Y axis only.*
+- `scalex` | NUMBER | **1** | *Scales the entire model in game on the Z axis only.*
+- `translatex` | NUMBER | **0** | *Translates the entire model on the X axis.*
+- `translatey` | NUMBER | **0** | *Translates the entire model on the Y axis.*
+- `translatez` | NUMBER | **0** | *Translates the entire model on the Z axis.*
+- `rotationx` | NUMBER | **0** | *Rotates the entire model on the X axis in degrees.*
+- `rotationy` | NUMBER | **0** | *Rotates the entire model on the Y axis in degrees.*
+- `rotationz` | NUMBER | **0** | *Rotates the entire model on the Z axis in degrees.*
