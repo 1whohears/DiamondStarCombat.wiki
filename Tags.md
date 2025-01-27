@@ -1,5 +1,7 @@
 Updated for v0.12.4
 
+These are the tags that are most relevant for pack makers. [See here for all the default tag values.](https://github.com/1whohears/DiamondStarCombat/tree/1.19.2-dev/src/generated/resources/data/dscombat/tags)
+
 # Blocks
 
 `fragile`: Blocks under this tag can be destroyed by bullets.
