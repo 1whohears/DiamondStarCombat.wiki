@@ -185,9 +185,9 @@ BACKUP YOUR WORLDS!!!**
 
 # V0.10.0 beta | Aug 2, 2024
 
-# **BACKUP YOUR WORLDS!!!**
-# **OLD VEHICLE ENTITIES MAY GET DELETED!!!**
-# **BACKUP YOUR WORLDS!!!**
+**BACKUP YOUR WORLDS!!!**
+**OLD VEHICLE ENTITIES MAY GET DELETED!!!**
+**BACKUP YOUR WORLDS!!!**
 
 v0.10 is basically an under the hood overhaul. These changes make it possible to add custom vehicles/weapons with just data/asset packs! I will be updating the wiki and adding tutorials on how to do this. Yes this update doesn't have as much new "content", but adding new stuff should be a lot easier moving forward. 
 
