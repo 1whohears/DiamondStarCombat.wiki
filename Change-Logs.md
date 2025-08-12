@@ -1,4 +1,4 @@
-# V0.13.0 beta Aug 9, 2025
+# V0.13.0 beta | Aug 9, 2025
 
 ## General Notes
 
@@ -54,18 +54,18 @@ It should be noted that the Alexis Plane was the primary test vehicle. I have no
 - Fixed ammo reload screen not working for turrets. 
 - Fixed only the IR high tone playing for fox 2s. Now when there is no IR target visible the low tone will play. 
 
-# V0.12.9 beta Apr 18, 2025
+# V0.12.9 beta | Apr 18, 2025
 
 - added support for the soon to be released render distant players mod
 
-# V0.12.8 beta Mar 22, 2025
+# V0.12.8 beta | Mar 22, 2025
 
 - fixed sounds breaking if game is run for a while
 - fixed clients overriding speed factor
 - nerfed tank health
 - buffed wheel recipe
 
-# V0.12.7 beta Mar 1, 2025
+# V0.12.7 beta | Mar 1, 2025
 
 - added village defense kits/shops for custom minigames
 - weapon entities now use the 1wholibs custom anims obj model system
@@ -74,14 +74,14 @@ It should be noted that the Alexis Plane was the primary test vehicle. I have no
 - changed ping overlay colors
 - added creative turret platform
 
-# V0.12.5 beta Feb 5, 2025
+# V0.12.5 beta | Feb 5, 2025
 
 - Fixed mr budget tank recipe
 - Fixed vehicles trampling claimed chunks immediately after dismount 
 - Can now add custom passenger voice packs with resource packs
 - Added dogfight and village defense game modes through the optional Custom Mini Games mod
 
-# V0.12.4 beta Jan 21, 2025
+# V0.12.4 beta | Jan 21, 2025
 
 - fixed newly crafted parts not working..oops..
 - fixed custom vehicle name getting set to nothing
@@ -89,7 +89,7 @@ It should be noted that the Alexis Plane was the primary test vehicle. I have no
 - ammo items now use custom item renderer
 - fixed vehicles, turrets, and ammo not appearing in creative/jei search
 
-# V0.12.3 beta Jan 17, 2025
+# V0.12.3 beta | Jan 17, 2025
 
 - Fixed Botania incompatibility
 - All vehicle parts now use data generators including turrets and external weapon racks. This allows addon devs to make custom turrets and missile racks without code!
@@ -107,12 +107,12 @@ It should be noted that the Alexis Plane was the primary test vehicle. I have no
 - Turrets and External Weapon Parts are now crafted through the Weapon Parts Workbench
 - Added canVehicleItemWhileMoving gamerule. false by default
 
-# V0.12.1 beta Dec 14, 2024
+# V0.12.1 beta | Dec 14, 2024
 
 - Nerfed custom villager trades
 - Added a few more compatibility tags
 
-# V0.12.0 beta Nov 21, 2024
+# V0.12.0 beta | Nov 21, 2024
 
 NEW VEHICLES
 - Added Eric Truck. Model by blackbirdantlion
