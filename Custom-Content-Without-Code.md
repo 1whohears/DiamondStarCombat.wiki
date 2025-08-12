@@ -1002,7 +1002,7 @@ The following is a description of each Custom Animation Type compatible with par
 
 # Stat Graphs
 
-I apparently never documented the stat graph system so here we go.
+## Data
 
 Stat graphs are a way to define a property based on a current input stat. The graphs are 2D, so there are horizontal and vertical coordinates. 
 Theses coordinates are also known as Keys and Values.
@@ -1025,14 +1025,14 @@ All Stat Graphs have the following parameters:
 
 `invert_mirrored_values` | BOOLEAN | **false** | *If `true`, input keys below zero will return the negative value associated with the positive input key.*
 
-## Available Preset Types
+### Available Preset Types
 
 - `floatfloat`
 - `aoaliftk`
 - `floatfloat_multi`
 - `turn_rates_speed`
 
-## `floatfloat` Parameters
+### `floatfloat` Parameters
 
 [Example graph using the `keys` and `values` method.](https://github.com/1whohears/DiamondStarCombat/blob/1.19.2-dev/src/main/resources/data/dscombat/stat_graph/air_density_minecraft_overworld.json)
 
@@ -1046,7 +1046,7 @@ All Stat Graphs have the following parameters:
 
 `map` | JSON_OBJECT_ARRAY | **OPTIONAL** | *An array of Json Objects where each entry contains a `key` and `value` property.*
 
-## `aoaliftk` Parameters
+### `aoaliftk` Parameters
 
 This graph type encodes the Lift Coefficient associated with Angle of Attack.
 
@@ -1056,7 +1056,7 @@ These graphs use the same properties as `floatfloat`.
 
 [Example graph using the `map` method.](https://github.com/1whohears/DiamondStarCombat/blob/1.19.2-dev/src/main/resources/data/dscombat/stat_graph/javi_lift_aoa.json)
 
-## `floatfloat_multi` Parameters
+### `floatfloat_multi` Parameters
 
 This graph type is similar to `floatfloat`, but only the `keys` and `values` method is available. 
 However `values` is a JSON_ARRAY of more NUMBER_ARRAYs containing the values. 
@@ -1070,7 +1070,7 @@ This is because each key is associated with multiple values determined by `rows`
 
 `values` | JSON_ARRAY | **REQUIRED** | *A list of NUMBER_ARRAYs. Must be the same length of `rows` if used. Each sub NUMBER_ARRAY must be the length of `size`.*
 
-## `turn_rates_speed` Parameters
+### `turn_rates_speed` Parameters
 
 This graph encodes the maximum turn rate for each rotational axis based on the current speed in `meters/tick`. 
 The number of rows must be 3. Where Row 1 is Pitch, Row 2 is Yaw, and Row 3 is Roll. 
