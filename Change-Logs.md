@@ -1,4 +1,4 @@
-# V0.13.0 beta
+# V0.13.0 beta Aug 9, 2025
 
 ## General Notes
 
@@ -53,3 +53,84 @@ It should be noted that the Alexis Plane was the primary test vehicle. I have no
 - Fixed planes not taking any damage while sliding on the ground.
 - Fixed ammo reload screen not working for turrets. 
 - Fixed only the IR high tone playing for fox 2s. Now when there is no IR target visible the low tone will play. 
+
+# V0.12.9 beta Apr 18, 2025
+
+- added support for the soon to be released render distant players mod
+
+# V0.12.8 beta Mar 22, 2025
+
+- fixed sounds breaking if game is run for a while
+- fixed clients overriding speed factor
+- nerfed tank health
+- buffed wheel recipe
+
+# V0.12.7 beta Mar 1, 2025
+
+- added village defense kits/shops for custom minigames
+- weapon entities now use the 1wholibs custom anims obj model system
+- added dumb_torpedo
+- can configure ping overlay size in vehicle gui
+- changed ping overlay colors
+- added creative turret platform
+
+# V0.12.5 beta Feb 5, 2025
+
+- Fixed mr budget tank recipe
+- Fixed vehicles trampling claimed chunks immediately after dismount 
+- Can now add custom passenger voice packs with resource packs
+- Added dogfight and village defense game modes through the optional Custom Mini Games mod
+
+# V0.12.4 beta Jan 21, 2025
+
+- fixed newly crafted parts not working..oops..
+- fixed custom vehicle name getting set to nothing
+- fixed owner_id not saving when the vehicle is left out during saves
+- ammo items now use custom item renderer
+- fixed vehicles, turrets, and ammo not appearing in creative/jei search
+
+# V0.12.3 beta Jan 17, 2025
+
+- Fixed Botania incompatibility
+- All vehicle parts now use data generators including turrets and external weapon racks. This allows addon devs to make custom turrets and missile racks without code!
+- Fixed client server de-sync issues with ammo and fuel. 
+- Only pilots can turn vehicles into items.
+- Fixed weapon rack/turret reload crafting recipe
+- Fixed negative durability wrench lmao
+- Fixed gas can duplication glitch
+- Fixed getting dismounted into the void
+- Normalized vehicle, turret, and weapon rack items (dscombat:vehicle, dscombat:turret)
+- Vehicle and turret items use a custom item renderer so the actual models get rendered in the item.
+- Fixed owner not getting saved when vehicle is first turned into an item
+- FTBTeams and OpenPAC are now optional dependencies. The radar/perms system checks if players are allied through these modded team systems. 
+- Added the Ticket Book: right click vehicle, then shift right click villager. The villager will walk to the vehicle and sit in an open passenger seat.
+- Turrets and External Weapon Parts are now crafted through the Weapon Parts Workbench
+- Added canVehicleItemWhileMoving gamerule. false by default
+
+# V0.12.1 beta Dec 14, 2024
+
+- Nerfed custom villager trades
+- Added a few more compatibility tags
+
+# V0.12.0 beta Nov 21, 2024
+
+NEW VEHICLES
+- Added Eric Truck. Model by blackbirdantlion
+- Improved Mr Budger Tank model by blackbirdantlion
+- Added MLRS anti air turret. Model by blackbirdantlion
+- Added Artillery Cannon. Model by blackbirdantlion
+- Added Early Warning Radar 4000 (ewr4000). Model by CEO of Goolge. A stationary radar station that runs as long as the chunk is loaded. 
+
+OTHER
+- Added a new vehicle menu with a bunch of different sub menus. By default press U to open it. 
+- Added vehicle health UI. See how much health the root and the individual parts in the vehicle have. Also see how much fuel the vehicle has.
+- Improved vehicle storage UI.
+- Added vehicle weapon system UI. Select the weapon and set target coordinates for position guided missiles
+- Added vehicle radar system UI. Set the radar mode and display range.
+- Added weapon reload and unload UI.
+- Added Jetesin external parts UI.
+- Added vehicle permission system. Cycle between PUBLIC, ALLIES, and PRIVATE. For example, if set to ALLIES, only team members can ride your vehicle. 
+- Added a bunch of new vehicle screens (Attitude, Altimeter, AOA meter, Turn coordinator, big radar)
+- Removed the fuel, turn coordinator, and attitude indicator overlays. They have been moved to the in game vehicle screens. 
+- Added lean left/right keybinds. They are unbound by default.
+- Radars can now see missiles. However currently, you can't shoot at missiles with radar missiles yet.  
