@@ -134,3 +134,93 @@ OTHER
 - Removed the fuel, turn coordinator, and attitude indicator overlays. They have been moved to the in game vehicle screens. 
 - Added lean left/right keybinds. They are unbound by default.
 - Radars can now see missiles. However currently, you can't shoot at missiles with radar missiles yet.  
+
+# V0.11.2 beta | Oct 18, 2024
+
+- Added Eject key "]"
+- Can craft an eject seat (seat + parachute + gunpowder)
+- Vehicles can trample certain blocks (check vehicle trample tag) can be disabled with a gamerule
+- Added vehicle speed factor to common config
+- Dimension sea level/air pressures are configurable
+- Updated 1wholibs, advanced keyframe animations can now be added.
+ - the cwis barrel now spins. more advanced animations will come later.
+- added `/targetmode` command:
+ - `/targetmode look` position guided missiles will go to where the player/gimbal looks
+ - `/targetmode coords <pos>` position guided missiles will go to the given coords
+
+# V0.11.1 beta | Sep 2, 2024
+
+- plane turn rates are now based on turn rate vs air speed graphs
+- fixed server and asset reloads not updating stats/models from content packs
+- added max altitude stat for planes
+- added removeDeadVehiclesTime gamerule
+- fixed kill command not working for vehicles with hitboxes
+- fixed pillager radar missile turrets not working for vehicles with hitboxes
+- fixed missiles getting deleted by owners hitboxes on the client side
+- fixed 3rd person mirrored camera incorrect pitch angles
+- bullets break weak blocks
+- weapons breaking blocks fires an event to ensure they have permission to do so
+
+# V0.11.0 beta | Aug 23, 2024
+
+**BACKUP YOUR WORLDS!!!
+OLD VEHICLE ENTITIES MAY GET DELETED!!!
+BACKUP YOUR WORLDS!!!**
+
+**onewholibs IS NOW A REQUIRED DEPENDENCY!!!**
+
+- Added a simple plane physics mode! `/gamerule planeArcadeMode true`
+- Added the Krait Chopper (Model by rainsky_0431)
+- Added the James Wooden Plane (Model by pretzelpenguin777)
+- Added 5 more Eden Plane Skins by rainsky_0431
+- Added new item textures by rainsky_0431
+- Added new Parachute model by .ceoofgoogle
+- Added some engine item models by .ceoofgoogle
+- Added a rotary engine item model by pretzelpenguin777
+- Added improved bullet models by .ceoofgoogle
+- Added some shoot sounds by andryqx
+- Added new ping data icons by blackbirdantlion
+- Fixed oscillating/inconsistent AOA on certain planes
+- Renamed aircraft_client asset folder to vehicle_client
+
+# V0.10.0 beta | Aug 2, 2024
+
+# **BACKUP YOUR WORLDS!!!**
+# **OLD VEHICLE ENTITIES MAY GET DELETED!!!**
+# **BACKUP YOUR WORLDS!!!**
+
+v0.10 is basically an under the hood overhaul. These changes make it possible to add custom vehicles/weapons with just data/asset packs! I will be updating the wiki and adding tutorials on how to do this. Yes this update doesn't have as much new "content", but adding new stuff should be a lot easier moving forward. 
+
+## Changes
+- All vehicle/weapon entity ids have become generalized. Instead of a bunch of different plane entities (dscombat:alexis_plane,dscombat:javi_plane,dscombat:wooden_plane), they are now all registered under the same entity id (dscombat:plane,dscombat:car,dscombat:boat). This means vehicles spawned before v0.10 may not load due to those entity ids no longer existing. I attempted to add a "failsafe" system to account for this, but I can't guarantee it will always work!
+- Overhauled the preset system. Nearly everything is customizable in json files. Will be much simpler to add custom preset types in addons. (useful for making custom weapon/vehicle types)
+- All vehicle stats are data driven. Example: one could make a datapack that modifies alexis plane base stats, or adds a new preset with a custom weapon loadout.  
+- All weapon stats are data driven. Example: one can make a datapack that nerfs or buffs weapon stats. 
+- Vehicle Part Item stats are now controlled by json files. Example: one could make a datapack that increases the fuel capacity of a heavy fuel tank. The "preset id" of a part item is determined by its NBT. 
+- Slot types are now hierarchical. Simple to add custom slot types in addons. 
+- Max ammo is now determined by "weapon holder" instead of the weapon's own stats. 
+- Vehicle presets have an "assetId" that determine which Vehicle Client preset they use. The client presets control which model the plane uses, and its animations. 
+- Converted all vehicle models to obj models. Moving forward, ONLY OBJ models will be used!
+- Weapon codes now match IRL call outs. (FOX2, FOX3) 
+- Changed some default custom game rule values
+ 
+## New Stuff
+- New vehicle hit sounds and weapon shoot sounds - kawaiicakes
+- New vehicle damaged particles - kawaiicakes
+- Added light/med/heavy pylon and light/med/heavy mount and internal gun slot types.
+- The fighter jets have unique internal guns. 
+- Weapons can now be compatible with more than one weapon/turret.
+- A client side data driven animation system for vehicles. The goal is to get rid of hard coded animations within vehicles. 
+- Part Items can now get damaged when the vehicle gets damaged. To repair them you must combine them with a wrench in a crafting table. 
+- Vehicle Armor system. Function similar to shields in fortnite. 
+- Fighter jets have custom hitboxes. You can cut the wings off, or blow up the engine. 
+- Dead vehicles will not despawn until you right click them to recover their parts.
+- Fighter jets can now roll 90 degrees to do realistic turns at high speeds. 
+- The 127mm bullet now makes a small explosion
+
+## Bug Fixes
+- Fixed some of the weapon ammo item mixing issues
+- Jason plane now tilts up when on the ground
+- Fixed player and hitbox being in different chunks breaking rotable hitboxes
+- Walking on hitboxes is a bit less buggy in general
+- Fixed Boat Jail
