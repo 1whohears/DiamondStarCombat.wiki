@@ -51,7 +51,7 @@ JSON parameters will be documented in the following format hence forth:
 
 Every preset file can have these parameters:
 
-`presetId` | STRING | **REQUIRED** | *MUST BE UNIQUE AND EQUAL TO THE JSON FILE NAME.*
+`presetId` | STRING | **JSON_FILE_NAME** | *MUST BE EQUAL TO JSON FILE NAME OR LEFT EMPTY (ASSUMES JSON NAME)*
 
 `presetType` | STRING | **REQUIRED** | *Determines what kind of stats the preset should have. 
 Can determine if the preset is a plane or a boat for example. Scroll down to see each preset super type's available preset types.*
