@@ -32,7 +32,6 @@ By this point I can finally start focusing on adding new features and mechanics.
   - When the missile is close enough or the plane turns around and stops tracking the target, it goes into pit-bull mode. This missile will send its own high energy radar pulses which will cause the RWR to scream. 
 - There should be a 3rd RWR state so it is clear when the pilot is being scanned, locked, and when missile is pit-bull. 
 - Add long range air to ground cruise missiles
-- Will make it possible to shoot missiles at missiles
 - Allow shooting down missiles with other missiles
 - Continue to refine fighter jet physics based on feedback
 
