@@ -8,7 +8,16 @@ The following is not a definitive time line. I may decide to work on stuff in a 
 - Add some of the easy to add textures and models in the file-submissions channel. Forgive me for not adding some of those for so long. Some of them are more work to add than they seem and it has been challenging for me to decide what is higher priority to work on. Especially in this 1.20.1 development cycle. 
 - Release 1.19.2 and 1.20.1 forge/fabric versions. 
 
-## 0.15.0 Missile Physics and Balance Changes
+## 0.15.0 Debug Tools
+
+- Add a "tac-view" allowing players to record and re-watch an air to air engagement. 
+  - It can be watched in a little arena where the player can interact with little replay vehicles and missiles.  
+  - When players look at the replay models, stats about their current state will appear. 
+- Add a save state system accessible through commands. 
+  - One or more player's current position, vehicle, and vehicle stats can be saved and reloaded. 
+  - This will allow testing a specific scenario multiple time. 
+
+## 0.15.1 Missile Physics and Balance Changes
 
 By this point I can finally start focusing on adding new features and mechanics. Porting everything to 1.20.1 and fabric was such a tedious nightmare.
 
@@ -26,11 +35,8 @@ By this point I can finally start focusing on adding new features and mechanics.
 - Will make it possible to shoot missiles at missiles
 - Allow shooting down missiles with other missiles
 - Continue to refine fighter jet physics based on feedback
-- Add a "tac-view" allowing players to record and re-watch an air to air engagement. 
-  - It can be watched in a little arena where the player can interact with little replay vehicles and missiles.  
-  - When players look at the replay models, stats about their current state will appear. 
 
-## 0.15.1 RADAR Overhauls
+## 0.15.2 RADAR Overhauls
 
 - Radar pings will be reclassified as detections. There will be a distinction between radar contacts, and a radar lock. 
   - A radar contact is the initial stage of a detection with a scan confidence of zero. 
@@ -47,7 +53,7 @@ By this point I can finally start focusing on adding new features and mechanics.
   - Level 4: AESA Radars. Can also track while scan. They send out signals at varying wavelengths making them immune to jamming and victim RWRs can't see them. However, once they lock onto something they switch to smaller frequency bands making them susceptible to jamming and send out RWR warnings. 
 - Shooting down missiles with missiles will become much more difficult. 
 
-## 0.15.2 Air to Ground Overhauls
+## 0.15.3 Air to Ground Overhauls
 
 - Ground radars tend to cause a lot of clutter when many entities are visible. Those are going to be phased out. 
 - All ground missiles will be capable of using multiple targeting modes instead of being based on the missile type. 
