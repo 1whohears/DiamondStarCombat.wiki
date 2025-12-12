@@ -26,6 +26,9 @@ By this point I can finally start focusing on adding new features and mechanics.
 - Will make it possible to shoot missiles at missiles
 - Allow shooting down missiles with other missiles
 - Continue to refine fighter jet physics based on feedback
+- Add a "tac-view" allowing players to record and re-watch an air to air engagement. 
+  - It can be watched in a little arena where the player can interact with little replay vehicles and missiles.  
+  - When players look at the replay models, stats about their current state will appear. 
 
 ## 0.15.1 RADAR Overhauls
 
