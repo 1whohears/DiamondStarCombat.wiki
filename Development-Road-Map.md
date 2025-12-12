@@ -43,7 +43,7 @@ By this point I can finally start focusing on adding new features and mechanics.
   - Once a detection becomes a lock, a missile can be fired. 
   - If the a detection is lost at any point, the scan confidence resets to zero. 
   - For level 1 and 2 radars, the pilot will have to click on radar contacts to focus on them to start increasing their scan confidence at a focus rate. 
-  - Level 2 and 3 radars can track while scan. All contacts will passively increase their scan confidence at a slower passive rate. 
+  - Level 3 and 4 radars can track while scan. All contacts will passively increase their scan confidence at a slower passive rate. 
   - The actual scan confidence increase rate is based on the radar strength, distance and relative radial velocity of the detection object, and the radar reflectivity of the target.
 - Multiple air radar types will be added to add more progression mechanics instead of just increasing the range.
   - Level 1: Pulse Radars. Finds targets by reflections. Can't see objects that are close to the ground because targets reflections are washed out by the ground. Very susceptible to jamming because it operates in a narrow band of frequencies. Sends RWR warnings. Can only lock onto one target at a time. 
