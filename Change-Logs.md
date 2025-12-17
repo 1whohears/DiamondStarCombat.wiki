@@ -1,3 +1,14 @@
+# V0.14.1 beta | Dec 17, 2025
+
+- Added Fabric Support!
+- Added the Willy Jeep! Model by **georkous**
+- Added **masterofgamzz** vehicle workbench model
+- Fixed not being able to drive backwards
+- Eden Plane Model Fixes
+- Fixed Spraycan not being accessible in creative mode tab
+- Fixed certain physics constants not updating based on server configuration
+- Fixed custom sounds from data packs not working
+
 # V0.14.0 beta | Dec 10, 2025
 
 **__Additions__**
