@@ -1,3 +1,9 @@
+# V0.14.2 beta | Dec 20, 2025
+
+- Fixed bug introduced in 0.14.1 where planes stopped accelerating fast enough to take off
+- Corrected drag scale vs IRL scale calculation
+- increased Bronco Plane speed
+
 # V0.14.1 beta | Dec 17, 2025
 
 - Added Fabric Support!
