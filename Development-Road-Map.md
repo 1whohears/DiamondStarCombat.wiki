@@ -2,12 +2,6 @@ The following is not a definitive time line. I may decide to work on stuff in a 
 
 # Future Releases
 
-## 0.14.1 Finalize 1.20.1 Forge/Fabric Ports
-
-- Any emergency bug fixes. 
-- Add some of the easy to add textures and models in the file-submissions channel. Forgive me for not adding some of those for so long. Some of them are more work to add than they seem and it has been challenging for me to decide what is higher priority to work on. Especially in this 1.20.1 development cycle. 
-- Release 1.19.2 and 1.20.1 forge/fabric versions. 
-
 ## 0.15.0 Debug Tools
 
 - Add a "tac-view" allowing players to record and re-watch an air to air engagement. 
