@@ -1,3 +1,9 @@
+# V0.14.3 beta | Dec 24, 2025
+
+- Fixed incorrect Entity Renderer Registry call placement in forge. Should fix a lot of strange incompatibility issues.
+- Fixed Eden Plane screen placement
+- Increased Krait Chopper 3rd person camera distance
+
 # V0.14.2 beta | Dec 20, 2025
 
 - Fixed bug introduced in 0.14.1 where planes stopped accelerating fast enough to take off
