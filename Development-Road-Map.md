@@ -2,18 +2,18 @@ The following is not a definitive time line. I may decide to work on stuff in a 
 
 # Future Releases
 
-## 0.15.0 Debug Tools
+## 0.14.4 Distant Horizons Integration and Custom Mini Games Fixes
+
+## 0.14.5 Tactical Viewer Mod Release and Integration
 
 - Add a "tac-view" allowing players to record and re-watch an air to air engagement. 
   - It can be watched in a little arena where the player can interact with little replay vehicles and missiles.  
   - When players look at the replay models, stats about their current state will appear. 
 - Add a save state system accessible through commands. 
   - One or more player's current position, vehicle, and vehicle stats can be saved and reloaded. 
-  - This will allow testing a specific scenario multiple time. 
+  - This will allow testing a specific scenario multiple times. 
 
-## 0.15.1 Missile Physics and Balance Changes
-
-By this point I can finally start focusing on adding new features and mechanics. Porting everything to 1.20.1 and fabric was such a tedious nightmare.
+## 0.15.0 Missile Physics and Balance Changes
 
 - Missile movements follow newton's laws instead of arcade lines 
   - Missiles bleed energy while turning
@@ -29,7 +29,7 @@ By this point I can finally start focusing on adding new features and mechanics.
 - Allow shooting down missiles with other missiles
 - Continue to refine fighter jet physics based on feedback
 
-## 0.15.2 RADAR Overhauls
+## 0.15.1 RADAR Overhauls
 
 - Radar pings will be reclassified as detections. There will be a distinction between radar contacts, and a radar lock. 
   - A radar contact is the initial stage of a detection with a scan confidence of zero. 
@@ -46,7 +46,7 @@ By this point I can finally start focusing on adding new features and mechanics.
   - Level 4: AESA Radars. Can also track while scan. They send out signals at varying wavelengths making them immune to jamming and victim RWRs can't see them. However, once they lock onto something they switch to smaller frequency bands making them susceptible to jamming and send out RWR warnings. 
 - Shooting down missiles with missiles will become much more difficult. 
 
-## 0.15.3 Air to Ground Overhauls
+## 0.15.2 Air to Ground Overhauls
 
 - Ground radars tend to cause a lot of clutter when many entities are visible. Those are going to be phased out. 
 - All ground missiles will be capable of using multiple targeting modes instead of being based on the missile type. 
@@ -100,6 +100,8 @@ By this point I can finally start focusing on adding new features and mechanics.
 - Client server desyncs cause entities to fall off vehicle hitbox during turns 
   - Need to pick a controller player who client determines where the entities are positioned on the hit-box
 - Finish adding custom hit-boxes to all vehicles
+- Fix "Boat Jail"
+- Improve how items spawn vehicles to stop the player from getting stuck
 
 ## Survival Changes
 
