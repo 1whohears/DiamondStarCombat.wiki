@@ -1,4 +1,4 @@
-## 0.15.0 beta | June 15, 2026
+# V0.15.0 beta | June 15, 2026
 
 This update mainly hooks into the new 1wholibs Raycast system. Should help with performance and stability a lot. There are a few little treats in here though. 
 
